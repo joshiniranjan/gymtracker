@@ -65,10 +65,15 @@
     const date = new Date();
     return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   }
+  function tomorrowISO() {
+    const date = new Date();
+    date.setDate(date.getDate() + 1);
+    return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  }
   function defaultProfiles() {
     return [
-      { id: "muscle", label: "Muscle gain", goal: "gain", weightKg: "", heightCm: "", startDate: todayISO() },
-      { id: "fatloss", label: "Weight loss", goal: "loss", weightKg: "", heightCm: "", startDate: todayISO() }
+      { id: "muscle", label: "Muscle gain", goal: "gain", weightKg: "", heightCm: "", startDate: tomorrowISO() },
+      { id: "fatloss", label: "Weight loss", goal: "loss", weightKg: "", heightCm: "", startDate: tomorrowISO() }
     ];
   }
   function cleanProfile(profile, fallback) {
@@ -134,10 +139,20 @@
     render();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
+  function dayOffset(date, startDate) {
+    const [year, month, day] = String(date).split("-").map(Number);
+    const [startYear, startMonth, startDay] = String(startDate).split("-").map(Number);
+    if (![year, month, day, startYear, startMonth, startDay].every(Number.isFinite)) return 0;
+    return Math.round((Date.UTC(year, month - 1, day) - Date.UTC(startYear, startMonth - 1, startDay)) / 86400000);
+  }
+  function addDaysISO(date, days) {
+    const value = new Date(`${date}T12:00:00`);
+    value.setDate(value.getDate() + days);
+    return new Date(value.getTime() - value.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  }
   function currentWeek(profile = activeProfile(), date = todayISO()) {
-    const start = new Date(`${profile.startDate || todayISO()}T12:00:00`).getTime();
-    const current = new Date(`${date}T12:00:00`).getTime();
-    return Math.max(1, Math.min(12, Math.floor((current - start) / 604800000) + 1));
+    const elapsed = Math.max(0, dayOffset(date, profile.startDate || todayISO()));
+    return Math.max(1, Math.min(12, Math.floor(elapsed / 7) + 1));
   }
   function weekTemplate(week) { return week % 2 === 1 ? ["A", "B", "A"] : ["B", "A", "B"]; }
   function phaseFor(week) { return PHASES.find((phase) => week >= phase.start && week <= phase.end) || PHASES[0]; }
@@ -147,11 +162,16 @@
     return week >= 9 ? 3 : (week >= 5 ? 2 : 2);
   }
   function sessionForDate(date, profile = activeProfile()) {
-    const weekday = new Date(`${date}T12:00:00`).getDay();
-    const trainingDays = [1, 3, 5]; // Monday, Wednesday, Friday; rest between lifting days.
-    const index = trainingDays.indexOf(weekday);
-    if (index < 0) return null;
-    return weekTemplate(currentWeek(profile, date))[index];
+    const elapsed = dayOffset(date, profile.startDate || todayISO());
+    if (elapsed < 0) return null;
+    const dayInWeek = elapsed % 7;
+    if (![0, 2, 4].includes(dayInWeek)) return null;
+    return weekTemplate(currentWeek(profile, date))[dayInWeek / 2];
+  }
+  function walkingForDate(date, profile = activeProfile()) {
+    if (profile.goal !== "loss") return false;
+    const elapsed = dayOffset(date, profile.startDate || todayISO());
+    return elapsed >= 0 && [1, 3, 5].includes(elapsed % 7);
   }
   function menuForDate(profile, date) {
     const weekday = new Date(`${date}T12:00:00`).getDay();
@@ -159,14 +179,14 @@
     return Object.fromEntries(Object.entries(menu).map(([meal, options]) => [meal, options[(weekday + (meal.length % options.length)) % options.length]]));
   }
   function tasksFor(date = todayISO(), profile = activeProfile()) {
+    if (dayOffset(date, profile.startDate || todayISO()) < 0) return [];
     const menu = menuForDate(profile, date);
     const tasks = [];
     const session = sessionForDate(date, profile);
     if (session) {
       tasks.push({ id: `workout-${session}`, type: "workout", label: `Workout ${session}`, detail: `${WORKOUTS[session].length} movements · about 40–55 min`, session });
     } else {
-      const weekday = new Date(`${date}T12:00:00`).getDay();
-      if (profile.goal === "loss" && [2, 4, 6].includes(weekday)) {
+      if (walkingForDate(date, profile)) {
         tasks.push({ id: "walk", type: "activity", label: "Brisk walk", detail: "Start with 15–25 min at a pace you can sustain." });
       }
     }
@@ -234,6 +254,10 @@
     return `<div class="goal-switcher"><button class="goal-tab ${app.state.activeProfileId === "muscle" ? "active" : ""}" data-action="switch-profile" data-profile="muscle">Muscle gain</button><button class="goal-tab ${app.state.activeProfileId === "fatloss" ? "active" : ""}" data-action="switch-profile" data-profile="fatloss">Weight loss</button></div>`;
   }
   function renderTaskCards(tasks, date, profileId) {
+    if (!tasks.length) {
+      const profile = profileById(profileId);
+      return `<div class="empty-state"><b>Your plan starts ${formatDate(profile.startDate, { month: "long", day: "numeric" })}</b><p>There are no plan check-offs scheduled before then. Your saved workouts remain in History.</p></div>`;
+    }
     const checks = checkState(date, profileId);
     return tasks.map((task) => `<label class="task-card ${checks[task.id] ? "done" : ""}"><input type="checkbox" data-task-id="${escapeHTML(task.id)}" data-task-date="${escapeHTML(date)}" data-task-profile="${escapeHTML(profileId)}" ${checks[task.id] ? "checked" : ""}><span class="task-check" aria-hidden="true">✓</span><span class="task-copy"><b>${escapeHTML(task.label)}</b><small>${escapeHTML(task.detail)}</small></span><span class="task-tag ${task.type}">${task.type === "workout" ? "LIFT" : task.type === "activity" ? "MOVE" : "MEAL"}</span></label>`).join("");
   }
@@ -245,21 +269,27 @@
     const week = currentWeek(profile, date);
     const phase = phaseFor(week);
     const nextSession = sessionForDate(date, profile);
+    const startsIn = dayOffset(date, profile.startDate || todayISO());
+    const startsBeforeToday = startsIn < 0;
+    const walkingToday = walkingForDate(date, profile);
     const weightText = profile.weightKg ? `${escapeHTML(profile.weightKg)} kg` : "Add your weight in Plans";
     const heightText = profile.heightCm ? `${escapeHTML(profile.heightCm)} cm` : "Add your height in Plans";
     const alert = reminderBanner(date, profile);
-    const checkText = `${done} of ${tasks.length} checked off`;
+    const checkText = tasks.length ? `${done} of ${tasks.length} checked off` : `Starts ${formatDate(profile.startDate, { month: "short", day: "numeric" })}`;
+    const dayTitle = startsBeforeToday ? (startsIn === -1 ? "Your plan starts tomorrow" : `Your plan starts ${formatDate(profile.startDate, { month: "short", day: "numeric" })}`) : (nextSession ? `Today's workout ${nextSession}` : (walkingToday ? "A short walk today" : "Recovery day"));
+    const dayDetails = startsBeforeToday ? "Use today to get ready. Your first planned session is on the selected start date." : `${phase.name} · ${phase.sets} · ${phase.effort}.`;
     return `<div class="page-heading"><div><div class="eyebrow">${formatDate(date, { weekday: "long", month: "long", day: "numeric" }).toUpperCase()}</div><h1>Today, keep it simple.</h1><p>${profile.goal === "gain" ? "Build muscle with steady lifts and regular meals." : "Build strength while making food and movement habits easier to repeat."}</p></div><div class="heading-actions"><button class="button secondary" data-route="checklist">Open checklist</button><button class="button" data-action="new-log">＋ Log workout</button></div></div>
       ${profileButtons()}
       ${alert}
-      <section class="today-hero"><div><span class="week-badge">WEEK ${week} / 12</span><h2>${nextSession ? `Today's workout ${nextSession}` : (profile.goal === "loss" && [2,4,6].includes(new Date(`${date}T12:00:00`).getDay()) ? "A short walk today" : "Recovery day")}</h2><p>${escapeHTML(phase.name)} · ${escapeHTML(phase.sets)} · ${escapeHTML(phase.effort)}.</p></div><div class="today-hero-side"><span>${escapeHTML(profile.label)}</span><b>${checkText}</b><div class="progress-track"><i style="width:${tasks.length ? Math.round(done / tasks.length * 100) : 0}%"></i></div></div></section>
+      <section class="today-hero"><div><span class="week-badge">WEEK ${week} / 12</span><h2>${escapeHTML(dayTitle)}</h2><p>${escapeHTML(dayDetails)}</p></div><div class="today-hero-side"><span>${escapeHTML(profile.label)}</span><b>${escapeHTML(checkText)}</b><div class="progress-track"><i style="width:${tasks.length ? Math.round(done / tasks.length * 100) : 0}%"></i></div></div></section>
       <div class="today-columns"><section class="panel panel-pad"><div class="panel-header"><div><h2 class="panel-title">Your checklist</h2><p class="panel-subtitle">Tap the box when you’ve done an item.</p></div><button class="link-button" data-route="checklist">See full list →</button></div><div class="task-list">${renderTaskCards(tasks, date, profile.id)}</div><div class="checklist-summary"><b>${checkText}</b><span>Saved privately in this browser</span></div></section><aside class="panel panel-pad today-side"><div class="panel-header"><div><h2 class="panel-title">Your starting point</h2><p class="panel-subtitle">Measurements stay on this device.</p></div></div><div class="measure-pair"><div><small>WEIGHT</small><b>${weightText}</b></div><div><small>HEIGHT</small><b>${heightText}</b></div></div><p class="small-copy">Change your measurements or reminder time in Plans & meals.</p><button class="button small secondary section-gap" data-route="plan">Open my plan</button><div class="tip-divider"></div><b class="mini-heading">One useful reminder</b><p class="small-copy">A missed checkbox is information, not a failure. Resume with the next planned meal or session—don’t double up to catch up.</p></aside></div>
       <div class="privacy-banner"><span class="lock">▣</span><span><b>Private by default.</b> This public site does not contain your measurements or workout history. Your entries are stored only in local browser storage.</span></div>`;
   }
 
   function renderChecklist() {
     const profile = activeProfile();
-    const date = app.checklistDate || todayISO();
+    let date = app.checklistDate || todayISO();
+    if (dayOffset(date, profile.startDate || todayISO()) < 0) date = app.checklistDate = profile.startDate;
     const tasks = tasksFor(date, profile);
     const done = checkedCount(tasks, date, profile.id);
     const percent = tasks.length ? Math.round(done / tasks.length * 100) : 0;
@@ -284,14 +314,20 @@
     const gain = profile.goal === "gain";
     const summary = gain ? "Train the whole body three days each week. Keep meals regular; if your strength and body weight stay flat for several weeks, add one nourishing snack or slightly larger meal." : "Keep strength training three days each week and add brisk walks gradually. Use a modest portion change rather than skipping meals or crash dieting.";
     const trainingDays = weekTemplate(week);
+    const weekStart = addDaysISO(profile.startDate || todayISO(), (week - 1) * 7);
+    const schedule = Array.from({ length: 7 }, (_, offset) => {
+      const date = addDaysISO(weekStart, offset);
+      const activity = [0, 2, 4].includes(offset) ? `Workout ${trainingDays[offset / 2]}` : (!gain && [1, 3, 5].includes(offset) ? "Walk 15–25 min" : (gain && offset === 5 ? "Rest / easy walk" : "Rest"));
+      return `<div><b>${formatDate(date, { weekday: "short" }).toUpperCase()}</b><span>${escapeHTML(activity)}</span></div>`;
+    }).join("");
     const profileForm = `<form id="profile-form" class="profile-form"><div><h3>Your private starting point</h3><p>Optional measurements are saved only in this browser, not in the public repository.</p></div><label class="field"><span>Weight · kg</span><input type="number" name="weightKg" min="30" max="300" step="0.1" value="${escapeHTML(profile.weightKg)}" placeholder="kg"></label><label class="field"><span>Height · cm</span><input type="number" name="heightCm" min="100" max="240" step="1" value="${escapeHTML(profile.heightCm)}" placeholder="cm"></label><label class="field"><span>Plan start date</span><input type="date" name="startDate" value="${escapeHTML(profile.startDate || todayISO())}"></label><label class="field"><span>Daily reminder time</span><input type="time" name="reminderTime" value="${escapeHTML(app.state.reminders.time)}"></label><button class="button small" type="submit">Save settings</button></form>`;
     const routine = (letter) => `<section class="routine-card"><div class="routine-heading"><div><span class="eyebrow">FULL BODY</span><h3>Workout ${letter}</h3></div><button class="button small secondary" data-action="start-plan" data-session="${letter}">Log this workout</button></div><p class="routine-note">${escapeHTML(phase.sets)} · ${escapeHTML(phase.effort)}.</p>${WORKOUTS[letter].map((exercise) => renderPlanExercise(exercise, letter, week)).join("")}</section>`;
     return `<div class="page-heading"><div><div class="eyebrow">YOUR TWO 12-WEEK GOALS</div><h1>Plans & Nepalese meals</h1><p>Switch goals any time. The strength routine is balanced for beginners; food and walking emphasis changes by goal.</p></div><button class="button secondary" data-action="import-json">Import your starting data</button></div>${profileButtons()}
       <section class="goal-summary"><div><span class="week-badge">WEEK ${week} / 12</span><h2>${gain ? "Muscle gain" : "Weight loss"}</h2><p>${escapeHTML(summary)}</p></div><div class="goal-summary-stat"><b>${gain ? "BUILD" : "BUILD + MOVE"}</b><small>${escapeHTML(profile.label)}</small></div></section>
       ${profileForm}
-      <section class="panel panel-pad plan-week-panel"><div class="panel-header"><div><h2 class="panel-title">Your week</h2><p class="panel-subtitle">Lift on nonconsecutive days. Workout order alternates A/B/A and B/A/B.</p></div><span class="pill">${escapeHTML(phase.name.toUpperCase())}</span></div><div class="week-picker">${Array.from({ length: 12 }, (_, index) => `<button class="week-button ${week === index + 1 ? "active" : ""}" data-action="select-week" data-week="${index + 1}">W${String(index + 1).padStart(2, "0")}</button>`).join("")}</div><div class="schedule-strip"><div><b>MON</b><span>Workout ${trainingDays[0]}</span></div><div><b>TUE</b><span>${gain ? "Recovery" : "Walk 15–25 min"}</span></div><div><b>WED</b><span>Workout ${trainingDays[1]}</span></div><div><b>THU</b><span>${gain ? "Recovery" : "Walk 15–25 min"}</span></div><div><b>FRI</b><span>Workout ${trainingDays[2]}</span></div><div><b>SAT</b><span>${gain ? "Rest / easy walk" : "Walk 15–25 min"}</span></div><div><b>SUN</b><span>Rest</span></div></div><div class="notice"><b>Week ${week}: ${escapeHTML(phase.name)}.</b> ${escapeHTML(phase.sets)}; ${escapeHTML(phase.effort)}. If a movement hurts or your form changes, stop and ask a qualified trainer to check it.</div></section>
+      <section class="panel panel-pad plan-week-panel"><div class="panel-header"><div><h2 class="panel-title">Your week</h2><p class="panel-subtitle">This schedule starts on your selected date and repeats three nonconsecutive lifting days each week.</p></div><span class="pill">${escapeHTML(phase.name.toUpperCase())}</span></div><div class="week-picker">${Array.from({ length: 12 }, (_, index) => `<button class="week-button ${week === index + 1 ? "active" : ""}" data-action="select-week" data-week="${index + 1}">W${String(index + 1).padStart(2, "0")}</button>`).join("")}</div><div class="schedule-strip">${schedule}</div><div class="notice"><b>Week ${week}: ${escapeHTML(phase.name)}.</b> ${escapeHTML(phase.sets)}; ${escapeHTML(phase.effort)}. If a movement hurts or your form changes, stop and ask a qualified trainer to check it.</div></section>
       <div class="routine-grid">${routine("A")}${routine("B")}</div>
-      <section class="panel panel-pad plan-section"><div class="panel-header"><div><h2 class="panel-title">Simple Nepalese meal rotation</h2><p class="panel-subtitle">Today's menu rotates through a few familiar choices. Swap protein sources to match preference and budget.</p></div><span class="pill">${gain ? "SUPPORT TRAINING" : "STEADY PORTIONS"}</span></div>${menuPreview(profile)}<div class="meal-guidance"><div><b>${gain ? "For muscle gain" : "For gradual fat loss"}</b><p>${gain ? "Include a protein source at each meal. Keep dal-bhat, roti, chiura, fruit and dairy in the mix; add an extra snack if you need more energy to train and recover." : "Keep dal-bhat in the menu. Start with more tarkari/saag, a regular serving of dal or another protein, and a moderate rice/roti portion. Reduce sugary drinks and frequent fried snacks rather than banning foods."}</p></div><div><b>Easy protein swaps</b><p>Eggs, dal, chana, rajma, soybeans, tofu, paneer, dahi, milk, chicken or fish. Choose the options that fit your diet.</p></div></div></section>
+      <section class="panel panel-pad plan-section"><div class="panel-header"><div><h2 class="panel-title">Simple Nepalese meal rotation</h2><p class="panel-subtitle">Example day-one menu from your plan start; rotate familiar choices and swap protein sources to match preference and budget.</p></div><span class="pill">${gain ? "SUPPORT TRAINING" : "STEADY PORTIONS"}</span></div>${menuPreview(profile, profile.startDate)}<div class="meal-guidance"><div><b>${gain ? "For muscle gain" : "For gradual fat loss"}</b><p>${gain ? "Include a protein source at each meal. Keep dal-bhat, roti, chiura, fruit and dairy in the mix; add an extra snack if you need more energy to train and recover." : "Keep dal-bhat in the menu. Start with more tarkari/saag, a regular serving of dal or another protein, and a moderate rice/roti portion. Reduce sugary drinks and frequent fried snacks rather than banning foods."}</p></div><div><b>Easy protein swaps</b><p>Eggs, dal, chana, rajma, soybeans, tofu, paneer, dahi, milk, chicken or fish. Choose the options that fit your diet.</p></div></div></section>
       <section class="simple-progress"><h2>How to progress over 12 weeks</h2><div class="progress-steps">${PHASES.map((item) => `<div class="progress-step ${week >= item.start && week <= item.end ? "current" : ""}"><span>WEEKS ${item.start}${item.end !== item.start ? `–${item.end}` : ""}</span><b>${escapeHTML(item.name)}</b><p>${escapeHTML(item.sets)}. ${escapeHTML(item.effort)}.</p></div>`).join("")}</div></section>
       <p class="source-note">This is general guidance for healthy adults, not a medical diet prescription. Nepal's dietary guidance encourages variety, whole grains, vegetables, fruits, pulses, eggs/fish/poultry and dairy. Adults can build toward 150 minutes of moderate activity and at least two strength days weekly. <a href="https://www.fao.org/nutrition/education/food-dietary-guidelines/regions/countries/nepal/en/" target="_blank" rel="noreferrer">Nepal food guidance</a> · <a href="https://www.cdc.gov/physical-activity-basics/guidelines/adults.html" target="_blank" rel="noreferrer">CDC activity guidance</a> · <a href="https://acsm.org/resistance-training-guidelines-update-2026/" target="_blank" rel="noreferrer">ACSM resistance training guidance</a>.</p>
       <div class="notice">If either person is under 18, pregnant, managing a medical condition, recovering from an eating disorder, or has a history of injury, consult a qualified clinician before using a weight-loss or exercise plan. No exact calorie target is given because age, activity and health context are not known.</div>`;
