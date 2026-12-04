@@ -15,17 +15,40 @@
       { name: "Seated cable row", group: "Back", reps: "8–12", cue: "Stay tall and avoid rocking your torso." },
       { name: "Dumbbell Romanian deadlift", group: "Hips / glutes", reps: "8–12", cue: "Learn the hip hinge with light dumbbells; keep them near your legs." },
       { name: "Plank", group: "Core", reps: "20–40 sec", cue: "Stop while you can still keep a steady position." },
-      { name: "Dumbbell curl", group: "Biceps", reps: "10–15", cue: "Light, smooth reps; no swinging." }
+      { name: "Dumbbell incline biceps curl", group: "Biceps", reps: "10–15", cue: "Start very light and lower each rep slowly." }
     ],
     B: [
       { name: "Goblet squat", group: "Legs", reps: "8–12", cue: "Use a stable stance and a comfortable range." },
       { name: "Lat pulldown", group: "Back", reps: "8–12", cue: "Pull toward upper chest, not behind your neck." },
       { name: "Incline chest press", group: "Chest", reps: "8–12", cue: "Choose a modest incline and a controlled load." },
       { name: "Hip thrust / glute bridge", group: "Hips / glutes", reps: "8–12", cue: "Finish with glutes; don't arch your lower back." },
+      { name: "Seated dumbbell press", group: "Shoulders", reps: "8–12", cue: "Use a light load and press only through a comfortable range." },
       { name: "Dumbbell lateral raise", group: "Shoulders", reps: "10–15", cue: "Use a light load and avoid swinging." },
       { name: "Cable triceps pushdown", group: "Triceps", reps: "10–15", cue: "Keep elbows near your sides and return slowly." }
     ]
   };
+
+  const EXERCISE_STEPS = {
+    "Leg press": ["Adjust the seat and start with a light load; place your whole foot on the platform, about hip-width apart.", "Brace gently and lower the platform until your knees bend comfortably while your hips and back stay against the pad.", "Push through the middle of your feet and straighten your legs without locking your knees.", "Return slowly; stop before the weight stack rests between reps."],
+    "Chest press": ["Set the seat so the handles line up around mid-chest; plant your feet and keep your back on the pad.", "Hold the handles with wrists straight and shoulders relaxed down.", "Press forward smoothly; stop just before your elbows lock.", "Bring the handles back slowly until your elbows reach a comfortable position beside your torso."],
+    "Seated cable row": ["Sit tall with feet supported and knees slightly bent; take the handle with arms extended comfortably.", "Brace your middle and pull your elbows toward your hips without leaning back.", "Pause briefly with shoulder blades gently drawn back.", "Let the cable pull your arms forward slowly without rounding or rocking."],
+    "Dumbbell Romanian deadlift": ["Stand with feet about hip-width apart, soft knees, and light dumbbells close to your thighs.", "Keep your back long; push your hips backward as the dumbbells slide down your legs.", "Stop when you feel a gentle hamstring stretch—do not chase the floor or round your back.", "Push the floor away and bring your hips forward to stand tall; do not lean back."],
+    "Plank": ["Place forearms on the floor with elbows under shoulders; begin from knees if needed.", "Make a straight line from shoulders through hips; gently tighten your abdomen and glutes.", "Breathe normally and hold only while you can keep that position.", "Lower with control when your hips sag, your back arches, or you cannot breathe comfortably."],
+    "Dumbbell incline biceps curl": ["Set an incline bench to a comfortable modest angle and sit back with a light dumbbell in each hand.", "Let your arms hang beside you; keep wrists neutral and shoulders relaxed.", "Bend your elbows to curl the weights without swinging or moving your upper arms forward.", "Lower slowly until your arms are comfortably straight; do not force a deep stretch."],
+    "Goblet squat": ["Hold one light dumbbell close to your chest; stand with feet around shoulder-width and toes slightly turned out.", "Brace gently and sit your hips down between your feet while your knees follow the direction of your toes.", "Descend only as far as you can keep your heels down and torso steady.", "Stand by pressing through the whole foot; do not bounce at the bottom."],
+    "Lat pulldown": ["Set the thigh pad snugly and hold the bar just wider than shoulder-width.", "Sit tall with a slight lean back and shoulders down; brace your abdomen.", "Pull the bar toward your upper chest by driving elbows down; never pull it behind your neck.", "Let the bar rise slowly until your arms are comfortably long, keeping control of the stack."],
+    "Incline chest press": ["Set the bench or machine to a modest incline; adjust so the handles begin near upper-chest level.", "Plant your feet, keep your back supported, and set shoulders gently down and back.", "Press upward/forward smoothly along the machine's path without shrugging or locking elbows.", "Lower slowly to a comfortable stretch; stop if the shoulder pinches."],
+    "Hip thrust / glute bridge": ["For a floor bridge, lie on your back with knees bent and feet hip-width apart; for a hip thrust, use a stable bench and light load.", "Brace gently and keep your ribs down before lifting.", "Press through your feet and raise your hips by squeezing your glutes.", "Stop when your body is roughly straight from shoulders to knees; lower slowly without arching your lower back."],
+    "Seated dumbbell press": ["Sit with your back supported and feet planted; start with light dumbbells at shoulder height.", "Keep wrists stacked over elbows and ribs gently down.", "Press the dumbbells upward in a comfortable path without shrugging or arching your back.", "Lower under control to shoulder height or a pain-free range; ask a trainer to check setup if unsure."],
+    "Dumbbell lateral raise": ["Stand or sit tall with very light dumbbells at your sides and elbows softly bent.", "Raise your arms out to the sides, leading with elbows, only as high as comfortable.", "Keep your neck relaxed; do not swing, shrug, or use momentum.", "Lower slowly to your sides."],
+    "Cable triceps pushdown": ["Set the cable high and choose a light load; stand close with elbows tucked beside your ribs.", "Hold the handle with wrists straight and shoulders relaxed.", "Straighten your elbows to press the handle down without moving your upper arms.", "Return slowly until your forearms are near parallel to the floor; do not let the stack slam."],
+    "Hammer curl": ["Stand or sit tall holding light dumbbells at your sides with palms facing each other.", "Keep elbows near your ribs and curl the weights toward your shoulders without swinging.", "Pause briefly while keeping wrists neutral.", "Lower slowly until arms are comfortably straight."],
+    "Concentration curl": ["Sit securely with feet planted; hold a light dumbbell and brace the back of your upper arm gently against your inner thigh.", "Keep your torso still and curl the weight toward your shoulder by bending your elbow.", "Pause without twisting your wrist or shoulder.", "Lower slowly; stop before the elbow is forced into a hard lock."],
+    "Front dumbbell raise": ["Stand tall with very light dumbbells in front of your thighs and elbows softly bent.", "Raise one or both arms forward only to a comfortable height, usually no higher than shoulders.", "Keep ribs down and avoid swinging or shrugging.", "Lower slowly; skip this movement if it causes shoulder discomfort or if pressing has already tired your shoulders."],
+    "Overhead tricep extension": ["Use a very light dumbbell or cable; stand or sit securely with ribs down.", "Hold the weight overhead with elbows pointing mostly forward and upper arms near your ears, only as comfortable.", "Bend your elbows to lower the weight behind your head through a pain-free range.", "Straighten your elbows smoothly without flaring your ribs; stop if your shoulder or elbow hurts."]
+  };
+
+  const OPTIONAL_PREVIOUS_MOVES = ["Hammer curl", "Concentration curl", "Front dumbbell raise", "Overhead tricep extension"];
 
   const MEALS = {
     gain: {
@@ -168,8 +191,7 @@
     if (![0, 2, 4].includes(dayInWeek)) return null;
     return weekTemplate(currentWeek(profile, date))[dayInWeek / 2];
   }
-  function walkingForDate(date, profile = activeProfile()) {
-    if (profile.goal !== "loss") return false;
+  function movementForDate(date, profile = activeProfile()) {
     const elapsed = dayOffset(date, profile.startDate || todayISO());
     return elapsed >= 0 && [1, 3, 5].includes(elapsed % 7);
   }
@@ -184,11 +206,13 @@
     const tasks = [];
     const session = sessionForDate(date, profile);
     if (session) {
-      tasks.push({ id: `workout-${session}`, type: "workout", label: `Workout ${session}`, detail: `${WORKOUTS[session].length} movements · about 40–55 min`, session });
+      tasks.push({ id: `workout-${session}`, type: "workout", label: `Workout ${session}`, detail: `${WORKOUTS[session].length} movements · about 45–60 min including rests`, session });
+    } else if (movementForDate(date, profile)) {
+      tasks.push(profile.goal === "loss"
+        ? { id: "walk", type: "activity", label: "Brisk walk", detail: "15–25 min at a pace you can sustain; you should still be able to talk." }
+        : { id: "recovery", type: "activity", label: "Easy recovery walk or mobility", detail: "10–20 min gently; if tired or sore, take extra rest instead." });
     } else {
-      if (walkingForDate(date, profile)) {
-        tasks.push({ id: "walk", type: "activity", label: "Brisk walk", detail: "Start with 15–25 min at a pace you can sustain." });
-      }
+      tasks.push({ id: "rest", type: "activity", label: "Planned rest day", detail: "No workout today—recovery is part of the plan. Check this off as your planned rest." });
     }
     tasks.push({ id: "breakfast", type: "meal", label: "Breakfast", detail: menu.breakfast });
     tasks.push({ id: "lunch", type: "meal", label: "Lunch", detail: menu.lunch });
@@ -271,12 +295,12 @@
     const nextSession = sessionForDate(date, profile);
     const startsIn = dayOffset(date, profile.startDate || todayISO());
     const startsBeforeToday = startsIn < 0;
-    const walkingToday = walkingForDate(date, profile);
+    const movementToday = movementForDate(date, profile);
     const weightText = profile.weightKg ? `${escapeHTML(profile.weightKg)} kg` : "Add your weight in Plans";
     const heightText = profile.heightCm ? `${escapeHTML(profile.heightCm)} cm` : "Add your height in Plans";
     const alert = reminderBanner(date, profile);
     const checkText = tasks.length ? `${done} of ${tasks.length} checked off` : `Starts ${formatDate(profile.startDate, { month: "short", day: "numeric" })}`;
-    const dayTitle = startsBeforeToday ? (startsIn === -1 ? "Your plan starts tomorrow" : `Your plan starts ${formatDate(profile.startDate, { month: "short", day: "numeric" })}`) : (nextSession ? `Today's workout ${nextSession}` : (walkingToday ? "A short walk today" : "Recovery day"));
+    const dayTitle = startsBeforeToday ? (startsIn === -1 ? "Your plan starts tomorrow" : `Your plan starts ${formatDate(profile.startDate, { month: "short", day: "numeric" })}`) : (nextSession ? `Today's workout ${nextSession}` : (movementToday ? (profile.goal === "loss" ? "A brisk walk today" : "Optional recovery movement") : "Full rest day"));
     const dayDetails = startsBeforeToday ? "Use today to get ready. Your first planned session is on the selected start date." : `${phase.name} · ${phase.sets} · ${phase.effort}.`;
     return `<div class="page-heading"><div><div class="eyebrow">${formatDate(date, { weekday: "long", month: "long", day: "numeric" }).toUpperCase()}</div><h1>Today, keep it simple.</h1><p>${profile.goal === "gain" ? "Build muscle with steady lifts and regular meals." : "Build strength while making food and movement habits easier to repeat."}</p></div><div class="heading-actions"><button class="button secondary" data-route="checklist">Open checklist</button><button class="button" data-action="new-log">＋ Log workout</button></div></div>
       ${profileButtons()}
@@ -305,7 +329,20 @@
   }
   function renderPlanExercise(exercise, letter, week) {
     const sets = setsFor(week, exercise);
-    return `<div class="routine-row"><span class="routine-dot"></span><div><b>${escapeHTML(exercise.name)}</b><small>${escapeHTML(exercise.group)} · ${sets} sets × ${escapeHTML(exercise.reps)} reps</small><small class="routine-cue">${escapeHTML(exercise.cue)}</small></div></div>`;
+    return `<div class="routine-row"><span class="routine-dot"></span><div><b>${escapeHTML(exercise.name)}</b><small>${escapeHTML(exercise.group)} · ${sets} sets × ${escapeHTML(exercise.reps)} reps</small><small class="routine-cue">${escapeHTML(exercise.cue)}</small>${renderExerciseSteps(exercise.name)}</div></div>`;
+  }
+  function renderExerciseSteps(name) {
+    const steps = EXERCISE_STEPS[name] || [];
+    return `<details class="exercise-steps"><summary>Step-by-step instructions</summary><ol>${steps.map((step) => `<li>${escapeHTML(step)}</li>`).join("")}</ol></details>`;
+  }
+  function renderPreviousMoves() {
+    return `<section class="panel panel-pad previous-moves"><div class="panel-header"><div><h2 class="panel-title">More moves from your previous workouts</h2><p class="panel-subtitle">These are optional alternatives—not extra exercises to add to every session.</p></div></div><div class="previous-exercise-grid">${OPTIONAL_PREVIOUS_MOVES.map((name) => `<article class="previous-exercise"><b>${escapeHTML(name)}</b>${renderExerciseSteps(name)}</article>`).join("")}</div><p class="small-copy">Your current A/B routine already includes the chest press, incline chest press, incline biceps curl, seated dumbbell press, lateral raise and cable pushdown from your logs. Choose only the planned movements; don't stack all the arm and shoulder exercises into one day.</p></section>`;
+  }
+  function renderActivityGuide(gain) {
+    const walkSteps = gain
+      ? ["Start with a relaxed 3–5 minute stroll.", "If you feel good, continue with 7–15 minutes at an easy pace; you should be able to talk comfortably.", "Finish gently. Skip the walk or shorten it if soreness or fatigue says you need rest."]
+      : ["Walk easily for 3–5 minutes to warm up.", "Walk briskly for 10–20 minutes at a pace where you can still talk; slow down if you cannot.", "Cool down easily for 2–3 minutes. Add time gradually only when this feels comfortable."];
+    return `<div class="activity-guide-grid"><article><b>${gain ? "Easy movement days" : "Brisk-walk days"}</b><ol>${walkSteps.map((step) => `<li>${escapeHTML(step)}</li>`).join("")}</ol></article><article><b>Full rest day</b><p>No planned workout or brisk walk. Normal daily movement is fine; rest is intentional, not a missed session. On an easy mobility day, use comfortable gentle ranges and stop if anything hurts.</p></article></div>`;
   }
   function renderPlan() {
     const profile = activeProfile();
@@ -317,7 +354,7 @@
     const weekStart = addDaysISO(profile.startDate || todayISO(), (week - 1) * 7);
     const schedule = Array.from({ length: 7 }, (_, offset) => {
       const date = addDaysISO(weekStart, offset);
-      const activity = [0, 2, 4].includes(offset) ? `Workout ${trainingDays[offset / 2]}` : (!gain && [1, 3, 5].includes(offset) ? "Walk 15–25 min" : (gain && offset === 5 ? "Rest / easy walk" : "Rest"));
+      const activity = [0, 2, 4].includes(offset) ? `Workout ${trainingDays[offset / 2]}` : ([1, 3, 5].includes(offset) ? (gain ? "Easy walk / mobility" : "Brisk walk 15–25 min") : "Full rest");
       return `<div><b>${formatDate(date, { weekday: "short" }).toUpperCase()}</b><span>${escapeHTML(activity)}</span></div>`;
     }).join("");
     const profileForm = `<form id="profile-form" class="profile-form"><div><h3>Your private starting point</h3><p>Optional measurements are saved only in this browser, not in the public repository.</p></div><label class="field"><span>Weight · kg</span><input type="number" name="weightKg" min="30" max="300" step="0.1" value="${escapeHTML(profile.weightKg)}" placeholder="kg"></label><label class="field"><span>Height · cm</span><input type="number" name="heightCm" min="100" max="240" step="1" value="${escapeHTML(profile.heightCm)}" placeholder="cm"></label><label class="field"><span>Plan start date</span><input type="date" name="startDate" value="${escapeHTML(profile.startDate || todayISO())}"></label><label class="field"><span>Daily reminder time</span><input type="time" name="reminderTime" value="${escapeHTML(app.state.reminders.time)}"></label><button class="button small" type="submit">Save settings</button></form>`;
@@ -325,8 +362,8 @@
     return `<div class="page-heading"><div><div class="eyebrow">YOUR TWO 12-WEEK GOALS</div><h1>Plans & Nepalese meals</h1><p>Switch goals any time. The strength routine is balanced for beginners; food and walking emphasis changes by goal.</p></div><button class="button secondary" data-action="import-json">Import your starting data</button></div>${profileButtons()}
       <section class="goal-summary"><div><span class="week-badge">WEEK ${week} / 12</span><h2>${gain ? "Muscle gain" : "Weight loss"}</h2><p>${escapeHTML(summary)}</p></div><div class="goal-summary-stat"><b>${gain ? "BUILD" : "BUILD + MOVE"}</b><small>${escapeHTML(profile.label)}</small></div></section>
       ${profileForm}
-      <section class="panel panel-pad plan-week-panel"><div class="panel-header"><div><h2 class="panel-title">Your week</h2><p class="panel-subtitle">This schedule starts on your selected date and repeats three nonconsecutive lifting days each week.</p></div><span class="pill">${escapeHTML(phase.name.toUpperCase())}</span></div><div class="week-picker">${Array.from({ length: 12 }, (_, index) => `<button class="week-button ${week === index + 1 ? "active" : ""}" data-action="select-week" data-week="${index + 1}">W${String(index + 1).padStart(2, "0")}</button>`).join("")}</div><div class="schedule-strip">${schedule}</div><div class="notice"><b>Week ${week}: ${escapeHTML(phase.name)}.</b> ${escapeHTML(phase.sets)}; ${escapeHTML(phase.effort)}. If a movement hurts or your form changes, stop and ask a qualified trainer to check it.</div></section>
-      <div class="routine-grid">${routine("A")}${routine("B")}</div>
+      <section class="panel panel-pad plan-week-panel"><div class="panel-header"><div><h2 class="panel-title">Your seven-day routine</h2><p class="panel-subtitle">This schedule starts on your selected date: three nonconsecutive lifting days, three easy movement or walk days, and one full rest day.</p></div><span class="pill">${escapeHTML(phase.name.toUpperCase())}</span></div><div class="week-picker">${Array.from({ length: 12 }, (_, index) => `<button class="week-button ${week === index + 1 ? "active" : ""}" data-action="select-week" data-week="${index + 1}">W${String(index + 1).padStart(2, "0")}</button>`).join("")}</div><div class="schedule-strip">${schedule}</div>${renderActivityGuide(gain)}<div class="notice"><b>Week ${week}: ${escapeHTML(phase.name)}.</b> ${escapeHTML(phase.sets)}; ${escapeHTML(phase.effort)}. If a movement hurts or your form changes, stop and ask a qualified trainer to check it.</div></section>
+      <div class="routine-grid">${routine("A")}${routine("B")}</div>${renderPreviousMoves()}
       <section class="panel panel-pad plan-section"><div class="panel-header"><div><h2 class="panel-title">Simple Nepalese meal rotation</h2><p class="panel-subtitle">Example day-one menu from your plan start; rotate familiar choices and swap protein sources to match preference and budget.</p></div><span class="pill">${gain ? "SUPPORT TRAINING" : "STEADY PORTIONS"}</span></div>${menuPreview(profile, profile.startDate)}<div class="meal-guidance"><div><b>${gain ? "For muscle gain" : "For gradual fat loss"}</b><p>${gain ? "Include a protein source at each meal. Keep dal-bhat, roti, chiura, fruit and dairy in the mix; add an extra snack if you need more energy to train and recover." : "Keep dal-bhat in the menu. Start with more tarkari/saag, a regular serving of dal or another protein, and a moderate rice/roti portion. Reduce sugary drinks and frequent fried snacks rather than banning foods."}</p></div><div><b>Easy protein swaps</b><p>Eggs, dal, chana, rajma, soybeans, tofu, paneer, dahi, milk, chicken or fish. Choose the options that fit your diet.</p></div></div></section>
       <section class="simple-progress"><h2>How to progress over 12 weeks</h2><div class="progress-steps">${PHASES.map((item) => `<div class="progress-step ${week >= item.start && week <= item.end ? "current" : ""}"><span>WEEKS ${item.start}${item.end !== item.start ? `–${item.end}` : ""}</span><b>${escapeHTML(item.name)}</b><p>${escapeHTML(item.sets)}. ${escapeHTML(item.effort)}.</p></div>`).join("")}</div></section>
       <p class="source-note">This is general guidance for healthy adults, not a medical diet prescription. Nepal's dietary guidance encourages variety, whole grains, vegetables, fruits, pulses, eggs/fish/poultry and dairy. Adults can build toward 150 minutes of moderate activity and at least two strength days weekly. <a href="https://www.fao.org/nutrition/education/food-dietary-guidelines/regions/countries/nepal/en/" target="_blank" rel="noreferrer">Nepal food guidance</a> · <a href="https://www.cdc.gov/physical-activity-basics/guidelines/adults.html" target="_blank" rel="noreferrer">CDC activity guidance</a> · <a href="https://acsm.org/resistance-training-guidelines-update-2026/" target="_blank" rel="noreferrer">ACSM resistance training guidance</a>.</p>
