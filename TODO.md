@@ -1,10 +1,11 @@
 # GymTracker — outcomes
 
-- [x] **Daily workout logging:** Enter workouts by date, exercise, load in kg, sets and repetitions; add optional reps-in-reserve, discomfort flags and notes; edit or delete entries.
-- [x] **Private progress history:** Store sessions in versioned browser local storage, summarize weekly activity and show same-exercise load/repetition records. Provide JSON backup/import and CSV export.
-- [x] **Workout review:** Check recent muscle-group coverage, session frequency and hard-set notes; show exercise cues and progression records. Clearly state that text entries cannot verify lifting form or diagnose injuries.
-- [x] **12-week muscle-building plan:** Provide a beginner A/B full-body plan for three nonconsecutive days per week, gradually build work sets, include a lighter Week 8 and conservative double progression.
-- [x] **Static GitHub hosting files:** Provide relative asset paths, repository documentation and a GitHub Actions Pages workflow.
-- [ ] **Repository delivery:** Push these files to the user's private `joshiniranjan/gymtracker` repository after authorized access is available.
-- [ ] **GitHub Pages publishing:** Configure/publish only after the user confirms they understand the published site may be publicly accessible, even though the source repository is private.
-- [ ] **Safe onboarding:** Add optional goal/experience preferences only if requested. Current app gives conservative general guidance and encourages a qualified trainer/health professional for form, pain or medical questions.
+- [x] **Simpler mobile-friendly UI:** Today, Plans & meals, Daily checklist, Workout log, and History & progress views with a compact mobile bottom navigation.
+- [x] **Two 12-week profiles:** Muscle gain and gradual weight loss plans, optional private measurements, plan start date, three nonconsecutive strength days, balanced A/B full-body workouts and conservative progression.
+- [x] **Nepalese meal suggestions:** Rotating breakfast, lunch, snack and dinner ideas using familiar local foods; no unsupported calorie prescription.
+- [x] **Daily completion tracking:** Date- and profile-specific workout, walk and meal check-offs saved locally.
+- [x] **Alerts:** In-app missed-task banner after a configurable daily reminder time and optional browser notifications while the site is open and permission is allowed. Document that static GitHub Pages cannot guarantee alerts when closed.
+- [x] **Existing workout preservation:** Keep the two user-supplied starter sessions in a separate private import JSON; migrate old `gymtracker.local.v1` browser data into the v2 format without exposing personal values in public source.
+- [x] **Backups and data portability:** JSON includes profiles, workouts, reminders and checklists; CSV remains available for workout data.
+- [x] **Static hosting and privacy documentation:** Plain HTML/CSS/JS, relative assets and GitHub Pages workflow; explain local storage and public site visibility.
+- [ ] **Validation and release:** Finish browser/manual tests, commit and push to the user's private `joshiniranjan/gymtracker` repository, then verify Pages deployment and the live site.

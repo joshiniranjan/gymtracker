@@ -1,22 +1,30 @@
 # GymTracker
 
-A beginner-friendly, mobile-ready strength log and 12-week muscle-building plan, implemented with plain HTML, CSS and JavaScript. The app works as a static site with no build step or backend.
+A simple, mobile-friendly workout tracker with two 12-week goal plans, daily checklists and Nepalese-food meal ideas. It is plain HTML, CSS and JavaScript and runs as a static site with no build step, login or backend.
 
-## Features
+## What it does
 
-- Log a dated workout with exercise names, muscle groups, load in kg, sets, reps, optional reps in reserve, notes and a discomfort flag.
-- Edit or delete sessions, reuse name-only templates based on the user's first two gym sessions, and review recent workouts.
-- See weekly session counts, muscle-group coverage, same-exercise logged-load comparisons and conservative coaching reminders.
-- Follow a three-day A/B full-body plan with gradual set increases, a lighter Week 8 and a controlled progression rule.
-- Search exercise cues, download a JSON backup, import/merge a backup, or export workout rows to CSV.
+- **Today view:** shows the selected plan's workout or recovery task, meal suggestions and completion count.
+- **Two 12-week tracks:** muscle gain and gradual weight loss. Both use three nonconsecutive full-body strength sessions per week, alternating A/B/A and B/A/B. The fat-loss profile adds short, progressive walks on three non-lifting days.
+- **Simple training progression:** Weeks 1–4 focus on learning, Weeks 5–7 build cautiously, Week 8 is easier and Weeks 9–12 progress without max testing. Each exercise includes a brief technique cue. A text log cannot check form.
+- **Nepalese meal rotation:** suggestions use dal-bhat, tarkari, saag, roti, chiura, dahi, eggs, fish, chicken, beans, soy and other familiar options. No calorie prescription is generated.
+- **Dated checklists:** tick off workouts, scheduled walks and the day's meal suggestions. Completion is stored per profile and date.
+- **Workout log:** record load in kg, sets, repetitions, optional reps-in-reserve, notes and a discomfort flag. Edit, delete, review, export CSV and make/import JSON backups.
+- **Two local profiles:** optional weight, height and plan start date are saved on the device. A v1 local-storage migration keeps existing workout logs and assigns them to the muscle-gain profile.
+
+## Reminders and limits
+
+Set a daily reminder time in Plans & meals. When the site is open, a browser notification can be sent if permission is granted; missed items also appear as an in-app alert after the reminder time. **GitHub Pages is a static site and cannot guarantee notifications while the app or browser is closed.** Unchecked items remain visible when the user reopens the app. Reliable closed-app push alerts would require a service worker plus a push-notification backend and user subscriptions.
+
+The routine is general guidance for healthy adults, not medical advice or an individualized prescription. Age, health status, food preferences and activity context were not provided, so the app does not set calorie targets. People who are under 18, pregnant, managing a medical condition, recovering from an eating disorder or have an injury should consult an appropriate clinician before following a weight-loss or exercise plan. Stop movements that cause sharp or unusual pain and ask a qualified trainer to review technique.
 
 ## Privacy
 
-Workout entries are saved only to `localStorage` in the browser on the device where you use the app. They are not uploaded to this GitHub repository or a server. The log starts blank; templates contain exercise names only, not personal dates, sets, repetitions or weights. Use **Export backup** regularly to save a JSON copy. Use **Import backup** to restore or merge it in another browser. Clearing browser storage, using private-browsing mode, or changing browsers/devices can remove or separate local data.
+Workouts, check-offs, measurements, profile settings and reminders are stored in browser `localStorage` on the device where the app is used. The app does not transmit this data to the repository or a server. The initial personal import JSON—including the user's two supplied workout sessions and both sets of measurements—is delivered separately and is **not committed to this repository**. Import it once through **Import your starting data**. Keep backups private; exported JSON/CSV files can contain personal health and workout information.
 
-The app makes no third-party font or analytics requests. It links to external training sources only when you choose to open them. Do not enter personal health details you do not want stored in the browser.
+Local data is separate on each browser/device and may be lost when browser storage is cleared or private browsing ends. Download a JSON backup before changing devices. This public GitHub Pages website itself may be accessible to anyone even though the source repository is private.
 
-A GitHub Pages deployment is a public website even when its source repository is private, unless GitHub's restricted site-visibility feature is available for your account plan. This static app contains no account system or cloud sync. Ask before adding a backend or telemetry.
+The app makes no third-party font or analytics requests. Links to external guidance open only when selected.
 
 ## Run locally
 
@@ -24,14 +32,14 @@ Open `index.html` directly, or serve this folder with `python3 -m http.server 80
 
 ## GitHub Pages
 
-The repository includes `.github/workflows/deploy-pages.yml`. In the repository, open **Settings → Pages** and select **GitHub Actions** as the build and deployment source if it is not selected. Push to `main` to trigger deployment. GitHub Pages for a private repository may require an eligible plan, and the published site may still be public. Do not enable Pages until you are comfortable with that visibility. The expected project site URL is `https://joshiniranjan.github.io/gymtracker/` once GitHub Pages reports a successful deployment.
+The repository includes `.github/workflows/deploy-pages.yml`. In repository **Settings → Pages**, select **GitHub Actions** as the build and deployment source if it is not already selected. Pushing to `main` triggers deployment. The expected project site URL is `https://joshiniranjan.github.io/gymtracker/` after a successful deployment. Confirm that the site's visibility is acceptable before sharing it.
 
-## Training approach and limitations
+## Guidance sources
 
-The sample plan uses three full-body sessions each week, alternating workouts A and B, with rest days between lifting days. It begins with manageable set counts and increases training volume gradually. The basic progression rule is to add the smallest available load after all work sets reach the top of the rep range with controlled repetitions on two separate sessions. Week 8 is lighter; Week 12 is a review rather than a max test.
-
-The app checks written training data only. It cannot observe technique, diagnose injuries or replace coaching. Ask a qualified trainer to review form in person, and stop an exercise that causes sharp or unusual pain. Seek appropriate healthcare advice for persistent or concerning symptoms.
-
-Guidance is informed by the [ACSM 2026 resistance-training overview](https://acsm.org/resistance-training-guidelines-update-2026/) and [CDC adult activity guidance](https://www.cdc.gov/physical-activity-basics/guidelines/adults.html). The plan is a general starting point, not medical advice or an individualized prescription. The [GitHub Pages custom-workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) documents the deployment approach.
+- [ACSM 2026 resistance-training overview](https://acsm.org/resistance-training-guidelines-update-2026/)
+- [CDC adult physical activity guidance](https://www.cdc.gov/physical-activity-basics/guidelines/adults.html)
+- [FAO food-based dietary guidelines for Nepal](https://www.fao.org/nutrition/education/food-dietary-guidelines/regions/countries/nepal/en/)
+- [Morton et al. 2018 resistance-training protein meta-analysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC5867436/)
+- [GitHub Pages custom-workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
 
 The hero photo is from Unsplash; see [Unsplash gym photography](https://unsplash.com/s/photos/dumbbell-gym).

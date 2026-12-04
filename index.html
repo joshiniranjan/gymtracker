@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101719">
-  <meta name="description" content="A private, beginner-friendly strength log and 12-week training plan. Your workout data stays in this browser.">
-  <title>GymTracker — Build strength, keep the record</title>
+  <meta name="description" content="A simple private workout and Nepalese meal planner with daily checklists for two 12-week goals.">
+  <title>GymTracker — Your simple 12-week plan</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./styles.css">
   <script src="./app.js" defer></script>
@@ -13,37 +13,40 @@
 <body>
   <div class="app-shell">
     <aside class="sidebar" aria-label="Main navigation">
-      <a class="brand" href="#dashboard" aria-label="GymTracker dashboard">
+      <a class="brand" href="#dashboard" aria-label="GymTracker Today">
         <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="brand-name">GYM<span>TRACKER</span><small>YOUR TRAINING LOG</small></span>
+        <span class="brand-name">GYM<span>TRACKER</span><small>YOUR 12-WEEK ROUTINE</small></span>
       </a>
-      <div class="sidebar-caption">WORKSPACE</div>
+      <div class="sidebar-caption">YOUR SPACE</div>
       <nav class="side-nav">
-        <button class="nav-link active" data-route="dashboard"><span class="nav-icon">⌂</span><span>Overview</span></button>
+        <button class="nav-link active" data-route="dashboard"><span class="nav-icon">⌂</span><span>Today</span></button>
+        <button class="nav-link" data-route="plan"><span class="nav-icon">▦</span><span>Plans & meals</span></button>
+        <button class="nav-link" data-route="checklist"><span class="nav-icon">✓</span><span>Daily checklist</span></button>
         <button class="nav-link" data-route="log"><span class="nav-icon">＋</span><span>Workout log</span></button>
-        <button class="nav-link" data-route="plan"><span class="nav-icon">▦</span><span>12-week plan</span></button>
-        <button class="nav-link" data-route="review"><span class="nav-icon">↗</span><span>Training review</span></button>
-        <button class="nav-link" data-route="guide"><span class="nav-icon">◉</span><span>Exercise guide</span></button>
+        <button class="nav-link" data-route="review"><span class="nav-icon">↗</span><span>History & progress</span></button>
       </nav>
       <div class="sidebar-bottom">
-        <div class="privacy-card"><span class="privacy-lock" aria-hidden="true">▣</span><div><b>Private by default</b><small>Saved only in this browser</small></div></div>
-        <div class="sidebar-foot">BUILT FOR DAY ONE<br><span>VERSION 1.0</span></div>
+        <div class="privacy-card"><span class="privacy-lock" aria-hidden="true">▣</span><div><b>Private on this device</b><small>Plans, check-offs and logs stay local</small></div></div>
+        <div class="sidebar-foot">BUILT FOR CONSISTENCY<br><span>VERSION 2.0</span></div>
       </div>
     </aside>
 
     <main class="main-area">
       <header class="topbar">
-        <div><div class="top-eyebrow"><span class="status-dot"></span> STRENGTH LOG <span class="slash">/</span> 12-WEEK BUILDER</div><div class="top-date" id="today-label"></div></div>
-        <div class="top-actions"><button class="icon-button" id="export-json" title="Export a private backup" aria-label="Export backup">⇩</button><button class="user-chip" data-route="review" aria-label="Open training review"><span class="user-avatar">GT</span><span>MY TRAINING</span></button></div>
+        <div><div class="top-eyebrow"><span class="status-dot"></span> SIMPLE TRAINING PLAN <span class="slash">/</span> NEPALESE MEALS</div><div class="top-date" id="today-label"></div></div>
+        <div class="top-actions">
+          <label class="profile-select-wrap"><span class="sr-only">Choose a plan</span><select id="profile-select" aria-label="Choose a plan"><option value="muscle">Muscle gain</option><option value="fatloss">Weight loss</option></select></label>
+          <button class="icon-button" id="export-json" title="Download a private backup" aria-label="Download backup">⇩</button>
+        </div>
       </header>
       <section id="page-view" class="page-view" aria-live="polite"></section>
     </main>
 
     <nav class="mobile-nav" aria-label="Mobile navigation">
-      <button class="mobile-link active" data-route="dashboard"><span>⌂</span><small>Home</small></button>
+      <button class="mobile-link active" data-route="dashboard"><span>⌂</span><small>Today</small></button>
+      <button class="mobile-link" data-route="plan"><span>▦</span><small>Plans</small></button>
+      <button class="mobile-link" data-route="checklist"><span>✓</span><small>Check</small></button>
       <button class="mobile-link" data-route="log"><span>＋</span><small>Log</small></button>
-      <button class="mobile-link" data-route="plan"><span>▦</span><small>Plan</small></button>
-      <button class="mobile-link" data-route="review"><span>↗</span><small>Review</small></button>
     </nav>
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
