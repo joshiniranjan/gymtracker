@@ -1,7 +1,7 @@
 # GymTracker — outcomes
 
 - [x] **Simpler mobile-friendly UI:** Today, Plans & meals, Daily checklist, Workout log, and History & progress views with compact mobile navigation.
-- [x] **Two 12-week profiles:** Muscle gain and gradual weight loss plans, optional private measurements, a plan start date, three nonconsecutive strength days, A/B full-body workouts and cautious progression.
+- [x] **Two 12-week profiles:** Muscle gain and gradual weight loss plans, optional private measurements, a plan start date and cautious progression. The weight-loss profile keeps its A/B full-body routine; muscle gain uses a four-day push/pull/legs/shoulders split.
 - [x] **Nepalese meal suggestions:** Rotating breakfast, lunch, snack and dinner ideas using familiar local foods, without unsupported calorie prescriptions.
 - [x] **Daily completion tracking:** Date- and profile-specific workout, walk/recovery, planned-rest and meal check-offs saved locally.
 - [x] **Alerts:** An in-app missed-task banner after a configurable daily reminder time and optional browser notifications while the site is open and permission is allowed. Static GitHub Pages cannot guarantee alerts while closed.
@@ -9,5 +9,7 @@
 - [x] **Backups and portability:** JSON includes profiles, workouts, reminders and checklists; CSV export remains available for workout data.
 - [x] **Privacy and hosting documentation:** Static HTML/CSS/JS, local-storage boundaries, public Pages visibility, guidance sources and safety limitations are documented.
 - [x] **Baseline validation and release:** Headless Chromium checks passed for migration, plans, meals, logging, checklists, alerts, import and mobile navigation. The earlier baseline release was pushed to `main`; GitHub Pages deployment succeeded.
-- [x] **Seven-day exercise plan:** Added three spaced A/B strength days, three low-intensity movement days and a full rest day, all shown in the dated checklist. Step-by-step guides cover each programmed exercise and optional alternatives from the user's earlier logs.
-- [x] **Current update validation:** Chromium checks passed for the Dec 5 Saturday start, seven-day schedule, exercise guides, recovery/rest check-offs, workout logging, Dec 3–4 history preservation and 390 px mobile layout.
+- [x] **Seven-day exercise plans:** The weight-loss profile keeps its three spaced A/B strength days, three low-intensity movement days and full rest day. The muscle-gain profile has four split sessions, two recovery days and a full rest day. Checklists and plan schedules follow each profile's dated calendar.
+- [x] **Split update validation:** Chromium checks passed for all four muscle-gain sessions and dates, recovery/rest check-offs, the unchanged weight-loss A/B plan, plan-based logging, synthetic Dec 3–4 history preservation, all eight local photo assets, and the 390 px phone layout.
+
+- [ ] **Split update release:** Push the validated update to `main` and confirm GitHub Pages deployment.
