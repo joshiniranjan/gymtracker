@@ -12,4 +12,4 @@
 - [x] **Seven-day exercise plans:** The weight-loss profile keeps its three spaced A/B strength days, three low-intensity movement days and full rest day. The muscle-gain profile has four split sessions, two recovery days and a full rest day. Checklists and plan schedules follow each profile's dated calendar.
 - [x] **Split update validation:** Chromium checks passed for all four muscle-gain sessions and dates, recovery/rest check-offs, the unchanged weight-loss A/B plan, plan-based logging, synthetic Dec 3–4 history preservation, all eight local photo assets, and the 390 px phone layout.
 
-- [ ] **Split update release:** Push the validated update to `main` and confirm GitHub Pages deployment.
+- [x] **Split update release:** Pushed to `main`; GitHub Pages workflow succeeded and the live page plus all eight photo assets returned HTTP 200.
