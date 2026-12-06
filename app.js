@@ -380,16 +380,19 @@
   }
   function renderPlanExercise(exercise, letter, week) {
     const sets = setsFor(week, exercise);
-    return `<div class="routine-row"><span class="routine-dot"></span><div><b>${escapeHTML(exercise.name)}</b><small>${escapeHTML(exercise.group)} · ${sets} sets × ${escapeHTML(exercise.reps)} reps</small><small class="routine-cue">${escapeHTML(exercise.cue)}</small>${renderExerciseSteps(exercise.name)}</div></div>`;
+    return `<div class="routine-row"><span class="routine-dot"></span><div><b>${escapeHTML(exercise.name)}</b>${renderExercisePhoto(exercise.name)}<small>${escapeHTML(exercise.group)} · ${sets} sets × ${escapeHTML(exercise.reps)} reps</small><small class="routine-cue">${escapeHTML(exercise.cue)}</small>${renderExerciseSteps(exercise.name)}</div></div>`;
+  }
+  function renderExercisePhoto(name) {
+    const photo = EXERCISE_PHOTOS[name];
+    if (!photo) return "";
+    return `<figure class="exercise-visual"><img class="exercise-photo" src="./assets/exercises/${photo}" alt="Start and finish positions for ${escapeHTML(name)}" loading="lazy" decoding="async" width="1152" height="768"><figcaption>Start and finish positions</figcaption></figure>`;
   }
   function renderExerciseSteps(name) {
     const steps = EXERCISE_STEPS[name] || [];
-    const photo = EXERCISE_PHOTOS[name];
-    const image = photo ? `<img class="exercise-photo" src="./assets/exercises/${photo}" alt="Two exercise positions showing ${escapeHTML(name)}" loading="lazy" decoding="async" width="960" height="640">` : "";
-    return `<details class="exercise-steps"><summary>${photo ? "Exercise photos & steps" : "Step-by-step instructions"}</summary>${image}<ol>${steps.map((step) => `<li>${escapeHTML(step)}</li>`).join("")}</ol></details>`;
+    return `<details class="exercise-steps"><summary>Step-by-step instructions</summary><ol>${steps.map((step) => `<li>${escapeHTML(step)}</li>`).join("")}</ol></details>`;
   }
   function renderPreviousMoves() {
-    return `<section class="panel panel-pad previous-moves"><div class="panel-header"><div><h2 class="panel-title">More moves from your previous workouts</h2><p class="panel-subtitle">These are optional alternatives—not extra exercises to add to every session.</p></div></div><div class="previous-exercise-grid">${OPTIONAL_PREVIOUS_MOVES.map((name) => `<article class="previous-exercise"><b>${escapeHTML(name)}</b>${renderExerciseSteps(name)}</article>`).join("")}</div><p class="small-copy">Your original chest, biceps, shoulders and triceps sessions remain available as templates in Workout log. Use only the exercises in today's selected plan; do not stack every arm movement into one day.</p></section>`;
+    return `<section class="panel panel-pad previous-moves"><div class="panel-header"><div><h2 class="panel-title">More moves from your previous workouts</h2><p class="panel-subtitle">These are optional alternatives—not extra exercises to add to every session.</p></div></div><div class="previous-exercise-grid">${OPTIONAL_PREVIOUS_MOVES.map((name) => `<article class="previous-exercise"><b>${escapeHTML(name)}</b>${renderExercisePhoto(name)}${renderExerciseSteps(name)}</article>`).join("")}</div><p class="small-copy">Your original chest, biceps, shoulders and triceps sessions remain available as templates in Workout log. Use only the exercises in today's selected plan; do not stack every arm movement into one day.</p></section>`;
   }
   function renderActivityGuide(gain) {
     const walkSteps = gain

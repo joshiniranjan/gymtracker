@@ -6,7 +6,7 @@ A simple, mobile-friendly workout tracker with two 12-week goal plans, daily che
 
 - **Today view:** shows the selected plan's workout, walk, recovery or planned-rest task, meal suggestions and completion count.
 - **Two 12-week tracks:** the muscle-gain profile uses a four-session split—chest/triceps (push), back/biceps (pull), legs/core, and shoulders/arms—with two easy recovery days and one full rest day. The weight-loss profile keeps its three nonconsecutive full-body A/B sessions, three brisk-walk days and one rest day.
-- **Simple training progression:** Weeks 1–4 focus on learning, Weeks 5–7 build cautiously, Week 8 is easier and Weeks 9–12 progress without max testing. Programmed lifts have collapsible technique steps; eight original local start/end photo sequences illustrate key movements across all four split days. A text log cannot check form.
+- **Simple training progression:** Weeks 1–4 focus on learning, Weeks 5–7 build cautiously, Week 8 is easier and Weeks 9–12 progress without max testing. Programmed lifts have collapsible technique steps; eight original local start/end photo sequences appear above movement cues for key exercises across all four split days, with expandable written steps below. A text log cannot check form.
 - **Nepalese meal rotation:** suggestions use dal-bhat, tarkari, saag, roti, chiura, dahi, eggs, fish, chicken, beans, soy and other familiar options. No calorie prescription is generated.
 - **Dated checklists:** tick off workouts, walks/recovery, planned rest and the day's meal suggestions. Completion is stored per profile and date.
 - **Workout log:** record load in kg, sets, repetitions, optional reps-in-reserve, notes and a discomfort flag. Edit, delete, review, export CSV and make/import JSON backups.
