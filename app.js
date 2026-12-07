@@ -27,23 +27,31 @@
     A: { title: "Chest + triceps", focus: "PUSH DAY", offset: 2, exercises: [
       { name: "Chest press", group: "Chest", reps: "8–12", cue: "Use a comfortable range and keep 2–3 good reps in reserve." },
       { name: "Incline chest press", group: "Chest", reps: "8–12", cue: "Choose a modest incline; stop if the shoulder pinches." },
-      { name: "Triceps pushdown", group: "Triceps", reps: "10–15", cue: "Keep elbows still and finish without locking hard." },
-      { name: "Overhead triceps extension", group: "Triceps", reps: "10–15", cue: "Use a light load and a pain-free range." }
+      { name: "Triceps pushdown", group: "Triceps", reps: "10–15", cue: "Keep elbows still and finish without locking hard." }
     ] },
     B: { title: "Back + biceps", focus: "PULL DAY", offset: 3, exercises: [
       { name: "Seated cable row", group: "Back", reps: "8–12", cue: "Stay tall and avoid rocking your torso." },
+      { name: "Lat pulldown", group: "Back", reps: "8–12", cue: "Pull in front toward your upper chest; never behind your neck." },
       { name: "Incline dumbbell curl", group: "Biceps", reps: "10–15", cue: "Use light dumbbells and lower each rep slowly." }
     ] },
     C: { title: "Legs + core", focus: "LOWER BODY", offset: 5, exercises: [
-      { name: "Leg press", group: "Legs", reps: "8–12", cue: "Whole foot planted; use a comfortable depth." }
+      { name: "Leg press", group: "Legs", reps: "8–12", cue: "Whole foot planted; use a comfortable depth." },
+      { name: "Dumbbell Romanian deadlift", group: "Hips / glutes", reps: "8–12", cue: "Keep dumbbells close and hinge with a long, neutral back." },
+      { name: "Plank", group: "Core", reps: "20–40 sec", cue: "Start from knees if needed; stop when you can no longer hold a steady position." }
     ] },
     D: { title: "Shoulders + arms", focus: "SHOULDERS & ARMS", offset: 0, exercises: [
-      { name: "Seated dumbbell press", group: "Shoulders", reps: "8–12", cue: "Use a light load and a comfortable range." }
+      { name: "Seated dumbbell press", group: "Shoulders", reps: "8–12", cue: "Use a light load and a comfortable range." },
+      { name: "Dumbbell lateral raise", group: "Shoulders", reps: "10–15", cue: "Use very light dumbbells and avoid swinging or shrugging." },
+      { name: "Overhead triceps extension", group: "Triceps", reps: "10–15", cue: "Use a light load and a pain-free range." }
     ] }
   };
   const EXERCISE_PHOTOS = {
     "Chest press": "chest-press.jpg",
     "Leg press": "leg-press.jpg",
+    "Lat pulldown": "lat-pulldown.jpg",
+    "Dumbbell Romanian deadlift": "dumbbell-romanian-deadlift.jpg",
+    "Plank": "plank.jpg",
+    "Dumbbell lateral raise": "dumbbell-lateral-raise.jpg",
     "Seated dumbbell press": "seated-dumbbell-press.jpg",
     "Incline chest press": "incline-chest-press.jpg",
     "Dumbbell incline biceps curl": "incline-dumbbell-curl.jpg",
@@ -379,7 +387,9 @@
   function renderExercisePhoto(name) {
     const photo = EXERCISE_PHOTOS[name];
     if (!photo) return "";
-    return `<figure class="exercise-visual"><img class="exercise-photo" src="./assets/exercises/${photo}" alt="Start and finish positions for ${escapeHTML(name)}" loading="lazy" decoding="async" width="1152" height="768"><figcaption>Start and finish positions</figcaption></figure>`;
+    const alt = name === "Plank" ? "Modified knee plank and standard forearm plank positions" : `Start and finish positions for ${name}`;
+    const caption = name === "Plank" ? "Modified and standard plank positions" : "Start and finish positions";
+    return `<figure class="exercise-visual"><img class="exercise-photo" src="./assets/exercises/${photo}" alt="${escapeHTML(alt)}" loading="lazy" decoding="async" width="1152" height="768"><figcaption>${caption}</figcaption></figure>`;
   }
   function renderExerciseSteps(name) {
     const steps = EXERCISE_STEPS[name] || [];
