@@ -3,11 +3,6 @@
 
   const STORAGE_KEY = "gymtracker.local.v2";
   const GROUPS = ["Chest", "Back", "Legs", "Hips / glutes", "Shoulders", "Biceps", "Triceps", "Core", "Other"];
-  const STARTER_TEMPLATES = [
-    { id: "chest-arms", title: "Chest + biceps", exercises: [["Dumbbell incline biceps curl", "Biceps"], ["Hammer curl", "Biceps"], ["Concentration curl", "Biceps"], ["Chest press", "Chest"], ["Incline chest press", "Chest"]] },
-    { id: "shoulders-triceps", title: "Shoulders + triceps", exercises: [["Seated dumbbell press", "Shoulders"], ["Dumbbell lateral raise", "Shoulders"], ["Front dumbbell raise", "Shoulders"], ["Cable triceps pushdown", "Triceps"], ["Overhead tricep extension", "Triceps"]] }
-  ];
-
   const WORKOUTS = {
     A: [
       { name: "Leg press", group: "Legs", reps: "8–12", cue: "Whole foot planted; comfortable depth." },
@@ -29,31 +24,21 @@
   };
 
   const GAIN_SPLIT = {
-    A: { title: "Chest + triceps · Push", focus: "PUSH DAY", offset: 2, exercises: [
+    A: { title: "Chest + triceps", focus: "PUSH DAY", offset: 2, exercises: [
       { name: "Chest press", group: "Chest", reps: "8–12", cue: "Use a comfortable range and keep 2–3 good reps in reserve." },
       { name: "Incline chest press", group: "Chest", reps: "8–12", cue: "Choose a modest incline; stop if the shoulder pinches." },
-      { name: "Cable triceps pushdown", group: "Triceps", reps: "10–15", cue: "Keep elbows still and finish without locking hard." },
-      { name: "Overhead tricep extension", group: "Triceps", reps: "10–15", cue: "Use a light load and a pain-free range." }
+      { name: "Triceps pushdown", group: "Triceps", reps: "10–15", cue: "Keep elbows still and finish without locking hard." },
+      { name: "Overhead triceps extension", group: "Triceps", reps: "10–15", cue: "Use a light load and a pain-free range." }
     ] },
-    B: { title: "Back + biceps · Pull", focus: "PULL DAY", offset: 3, exercises: [
-      { name: "Lat pulldown", group: "Back", reps: "8–12", cue: "Pull to the upper chest; never behind the neck." },
+    B: { title: "Back + biceps", focus: "PULL DAY", offset: 3, exercises: [
       { name: "Seated cable row", group: "Back", reps: "8–12", cue: "Stay tall and avoid rocking your torso." },
-      { name: "Dumbbell incline biceps curl", group: "Biceps", reps: "10–15", cue: "Use light dumbbells and lower each rep slowly." },
-      { name: "Hammer curl", group: "Biceps", reps: "10–15", cue: "Keep wrists neutral; stop before swinging starts." }
+      { name: "Incline dumbbell curl", group: "Biceps", reps: "10–15", cue: "Use light dumbbells and lower each rep slowly." }
     ] },
     C: { title: "Legs + core", focus: "LOWER BODY", offset: 5, exercises: [
-      { name: "Leg press", group: "Legs", reps: "8–12", cue: "Whole foot planted; use a comfortable depth." },
-      { name: "Dumbbell Romanian deadlift", group: "Hips / glutes", reps: "8–12", cue: "Practice a light hip hinge; keep dumbbells near your legs." },
-      { name: "Hip thrust / glute bridge", group: "Hips / glutes", reps: "8–12", cue: "Finish with glutes without arching your lower back." },
-      { name: "Standing calf raise", group: "Legs", reps: "10–15", cue: "Use support for balance and move through a comfortable range." },
-      { name: "Plank", group: "Core", reps: "20–40 sec", cue: "Stop while you can still keep a steady position." }
+      { name: "Leg press", group: "Legs", reps: "8–12", cue: "Whole foot planted; use a comfortable depth." }
     ] },
     D: { title: "Shoulders + arms", focus: "SHOULDERS & ARMS", offset: 0, exercises: [
-      { name: "Seated dumbbell press", group: "Shoulders", reps: "8–12", cue: "Use a light load and a comfortable range." },
-      { name: "Dumbbell lateral raise", group: "Shoulders", reps: "10–15", cue: "Raise smoothly without swinging or shrugging." },
-      { name: "Face pull", group: "Shoulders", reps: "10–15", cue: "Pull toward face height with elbows out; keep it light." },
-      { name: "Concentration curl", group: "Biceps", reps: "10–15", cue: "Keep the upper arm steady and lower under control." },
-      { name: "Cable triceps pushdown", group: "Triceps", reps: "10–15", cue: "Keep elbows near your sides and return slowly." }
+      { name: "Seated dumbbell press", group: "Shoulders", reps: "8–12", cue: "Use a light load and a comfortable range." }
     ] }
   };
   const EXERCISE_PHOTOS = {
@@ -62,9 +47,12 @@
     "Seated dumbbell press": "seated-dumbbell-press.jpg",
     "Incline chest press": "incline-chest-press.jpg",
     "Dumbbell incline biceps curl": "incline-dumbbell-curl.jpg",
+    "Incline dumbbell curl": "incline-dumbbell-curl.jpg",
     "Seated cable row": "seated-cable-row.jpg",
     "Cable triceps pushdown": "triceps-pushdown.jpg",
-    "Overhead tricep extension": "overhead-triceps-extension.jpg"
+    "Triceps pushdown": "triceps-pushdown.jpg",
+    "Overhead tricep extension": "overhead-triceps-extension.jpg",
+    "Overhead triceps extension": "overhead-triceps-extension.jpg"
   };
   function exercisesForSession(session, profile = activeProfile()) {
     return profile.goal === "gain" ? (GAIN_SPLIT[session]?.exercises || []) : (WORKOUTS[session] || []);
@@ -94,8 +82,9 @@
     "Front dumbbell raise": ["Stand tall with very light dumbbells in front of your thighs and elbows softly bent.", "Raise one or both arms forward only to a comfortable height, usually no higher than shoulders.", "Keep ribs down and avoid swinging or shrugging.", "Lower slowly; skip this movement if it causes shoulder discomfort or if pressing has already tired your shoulders."],
     "Overhead tricep extension": ["Use a very light dumbbell or cable; stand or sit securely with ribs down.", "Hold the weight overhead with elbows pointing mostly forward and upper arms near your ears, only as comfortable.", "Bend your elbows to lower the weight behind your head through a pain-free range.", "Straighten your elbows smoothly without flaring your ribs; stop if your shoulder or elbow hurts."]
   };
-
-  const OPTIONAL_PREVIOUS_MOVES = ["Hammer curl", "Concentration curl", "Front dumbbell raise", "Overhead tricep extension"];
+  EXERCISE_STEPS["Incline dumbbell curl"] = EXERCISE_STEPS["Dumbbell incline biceps curl"];
+  EXERCISE_STEPS["Triceps pushdown"] = EXERCISE_STEPS["Cable triceps pushdown"];
+  EXERCISE_STEPS["Overhead triceps extension"] = EXERCISE_STEPS["Overhead tricep extension"];
 
   const MEALS = {
     gain: {
@@ -391,9 +380,6 @@
     const steps = EXERCISE_STEPS[name] || [];
     return `<details class="exercise-steps"><summary>Step-by-step instructions</summary><ol>${steps.map((step) => `<li>${escapeHTML(step)}</li>`).join("")}</ol></details>`;
   }
-  function renderPreviousMoves() {
-    return `<section class="panel panel-pad previous-moves"><div class="panel-header"><div><h2 class="panel-title">More moves from your previous workouts</h2><p class="panel-subtitle">These are optional alternatives—not extra exercises to add to every session.</p></div></div><div class="previous-exercise-grid">${OPTIONAL_PREVIOUS_MOVES.map((name) => `<article class="previous-exercise"><b>${escapeHTML(name)}</b>${renderExercisePhoto(name)}${renderExerciseSteps(name)}</article>`).join("")}</div><p class="small-copy">Your original chest, biceps, shoulders and triceps sessions remain available as templates in Workout log. Use only the exercises in today's selected plan; do not stack every arm movement into one day.</p></section>`;
-  }
   function renderActivityGuide(gain) {
     const walkSteps = gain
       ? ["Start with a relaxed 3–5 minute stroll.", "If you feel good, continue with 7–15 minutes at an easy pace; you should be able to talk comfortably.", "Finish gently. Skip the walk or shorten it if soreness or fatigue says you need rest."]
@@ -430,7 +416,7 @@
       <section class="goal-summary"><div><span class="week-badge">WEEK ${week} / 12</span><h2>${gain ? "Muscle gain" : "Weight loss"}</h2><p>${escapeHTML(summary)}</p></div><div class="goal-summary-stat"><b>${gain ? "BUILD" : "BUILD + MOVE"}</b><small>${escapeHTML(profile.label)}</small></div></section>
       ${profileForm}
       <section class="panel panel-pad plan-week-panel"><div class="panel-header"><div><h2 class="panel-title">Your seven-day routine</h2><p class="panel-subtitle">${gain ? "Four lifting sessions, two easy recovery days and one full rest day. Your split starts on the selected date." : "Three nonconsecutive full-body lifting days, three brisk-walk days and one full rest day."}</p></div><span class="pill">${escapeHTML(phase.name.toUpperCase())}</span></div><div class="week-picker">${Array.from({ length: 12 }, (_, index) => `<button class="week-button ${week === index + 1 ? "active" : ""}" data-action="select-week" data-week="${index + 1}">W${String(index + 1).padStart(2, "0")}</button>`).join("")}</div><div class="schedule-strip">${schedule}</div>${renderActivityGuide(gain)}<div class="notice"><b>Week ${week}: ${escapeHTML(phase.name)}.</b> ${escapeHTML(phase.sets)}; ${escapeHTML(phase.effort)}. If a movement hurts or your form changes, stop and ask a qualified trainer to check it.</div></section>
-      <div class="routine-grid">${gain ? ["A", "B", "C", "D"].map(routine).join("") : `${routine("A")}${routine("B")}`}</div>${renderPreviousMoves()}
+      <div class="routine-grid">${gain ? ["A", "B", "C", "D"].map(routine).join("") : `${routine("A")}${routine("B")}`}</div>
       <section class="panel panel-pad plan-section"><div class="panel-header"><div><h2 class="panel-title">Simple Nepalese meal rotation</h2><p class="panel-subtitle">Example day-one menu from your plan start; rotate familiar choices and swap protein sources to match preference and budget.</p></div><span class="pill">${gain ? "SUPPORT TRAINING" : "STEADY PORTIONS"}</span></div>${menuPreview(profile, profile.startDate)}<div class="meal-guidance"><div><b>${gain ? "For muscle gain" : "For gradual fat loss"}</b><p>${gain ? "Include a protein source at each meal. Keep dal-bhat, roti, chiura, fruit and dairy in the mix; add an extra snack if you need more energy to train and recover." : "Keep dal-bhat in the menu. Start with more tarkari/saag, a regular serving of dal or another protein, and a moderate rice/roti portion. Reduce sugary drinks and frequent fried snacks rather than banning foods."}</p></div><div><b>Easy protein swaps</b><p>Eggs, dal, chana, rajma, soybeans, tofu, paneer, dahi, milk, chicken or fish. Choose the options that fit your diet.</p></div></div></section>
       <section class="simple-progress"><h2>How to progress over 12 weeks</h2><div class="progress-steps">${PHASES.map((item) => `<div class="progress-step ${week >= item.start && week <= item.end ? "current" : ""}"><span>WEEKS ${item.start}${item.end !== item.start ? `–${item.end}` : ""}</span><b>${escapeHTML(item.name)}</b><p>${escapeHTML(item.sets)}. ${escapeHTML(item.effort)}.</p></div>`).join("")}</div></section>
       <p class="source-note">This is general guidance for healthy adults, not a medical diet prescription. Nepal's dietary guidance encourages variety, whole grains, vegetables, fruits, pulses, eggs/fish/poultry and dairy. Adults can build toward 150 minutes of moderate activity and at least two strength days weekly. <a href="https://www.fao.org/nutrition/education/food-dietary-guidelines/regions/countries/nepal/en/" target="_blank" rel="noreferrer">Nepal food guidance</a> · <a href="https://www.cdc.gov/physical-activity-basics/guidelines/adults.html" target="_blank" rel="noreferrer">CDC activity guidance</a> · <a href="https://acsm.org/resistance-training-guidelines-update-2026/" target="_blank" rel="noreferrer">ACSM resistance training guidance</a>.</p>
@@ -442,9 +428,12 @@
     const profile = log ? profileById(log.profileId) : activeProfile();
     const startingExercises = log?.exercises?.length ? log.exercises : (app.pendingExercises?.length ? app.pendingExercises : [blankExercise()]);
     const startingTitle = log?.title || app.pendingTitle || "";
+    const templates = profile.goal === "gain"
+      ? Object.entries(GAIN_SPLIT).map(([id, split]) => ({ id, title: split.title, exercises: split.exercises }))
+      : Object.entries(WORKOUTS).map(([id, exercises]) => ({ id, title: `Workout ${id}`, exercises }));
     return `<div class="page-heading"><div><div class="eyebrow">WORKOUT HISTORY</div><h1>${log ? "Edit workout" : "Log a workout"}</h1><p>Current plan: ${escapeHTML(profile.label)}. Enter the loads, sets and reps you actually did.</p></div><div class="workout-tools"><button class="button secondary" data-action="export-csv">Export CSV</button><button class="button secondary" data-action="import-json">Import backup</button></div></div>
-      <section class="panel form-panel"><form id="workout-form"><input type="hidden" name="logId" value="${log ? escapeHTML(log.id) : ""}"><input type="hidden" name="profileId" value="${escapeHTML(log?.profileId || profile.id)}"><div class="form-grid"><div class="field"><label for="workout-date">Date</label><input id="workout-date" name="date" type="date" value="${escapeHTML(log?.date || todayISO())}" required></div><div class="field"><label for="workout-title">Session name</label><input id="workout-title" name="title" type="text" maxlength="80" placeholder="e.g. Workout A" value="${escapeHTML(startingTitle)}" required></div></div><hr class="form-divider"><div class="panel-header"><div><h2 class="panel-title">Exercises and sets</h2><p class="panel-subtitle">Load in kg. For dumbbells, add “per hand” in notes if that is how you record them.</p></div><button type="button" class="button small secondary" data-action="add-exercise">＋ Exercise</button></div><div class="exercise-list" id="exercise-list">${startingExercises.map(renderExerciseRow).join("")}</div><hr class="form-divider"><label class="check-row"><input type="checkbox" name="pain" ${log?.pain ? "checked" : ""}> I felt pain or unusual discomfort during this session.</label><div class="field section-gap"><label for="workout-notes">Notes (optional)</label><textarea id="workout-notes" name="notes" maxlength="500" placeholder="How did it feel? What do you want to remember?">${escapeHTML(log?.notes || "")}</textarea></div><div class="form-actions"><button class="button" type="submit">${log ? "Save changes" : "Save workout"}</button><button class="button secondary" type="button" data-action="cancel-edit">Cancel</button>${log ? `<button class="button danger" type="button" data-action="delete-log" data-id="${escapeHTML(log.id)}">Delete workout</button>` : ""}</div><p class="form-hint">The log cannot see your form. Stop a movement that causes sharp pain and ask a trainer for a live check.</p></form></section>
-      <section class="panel panel-pad section-gap"><div class="panel-header"><div><h2 class="panel-title">Starting sessions</h2><p class="panel-subtitle">Templates based on the first two sessions you described; your actual numbers are available in the private starter-data file.</p></div></div><div class="template-list">${STARTER_TEMPLATES.map((template) => `<button class="template-button" data-action="start-template" data-template="${template.id}"><b>${escapeHTML(template.title)}</b><small>${template.exercises.length} exercises · enter your own sets</small></button>`).join("")}</div></section>`;
+      <section class="panel form-panel"><form id="workout-form"><input type="hidden" name="logId" value="${log ? escapeHTML(log.id) : ""}"><input type="hidden" name="profileId" value="${escapeHTML(log?.profileId || profile.id)}"><div class="form-grid"><div class="field"><label for="workout-date">Date</label><input id="workout-date" name="date" type="date" value="${escapeHTML(log?.date || todayISO())}" required></div><div class="field"><label for="workout-title">Session name</label><input id="workout-title" name="title" type="text" maxlength="80" placeholder="e.g. Chest + triceps" value="${escapeHTML(startingTitle)}" required></div></div><hr class="form-divider"><div class="panel-header"><div><h2 class="panel-title">Exercises and sets</h2><p class="panel-subtitle">Load in kg. For dumbbells, add “per hand” in notes if that is how you record them.</p></div><button type="button" class="button small secondary" data-action="add-exercise">＋ Exercise</button></div><div class="exercise-list" id="exercise-list">${startingExercises.map(renderExerciseRow).join("")}</div><hr class="form-divider"><label class="check-row"><input type="checkbox" name="pain" ${log?.pain ? "checked" : ""}> I felt pain or unusual discomfort during this session.</label><div class="field section-gap"><label for="workout-notes">Notes (optional)</label><textarea id="workout-notes" name="notes" maxlength="500" placeholder="How did it feel? What do you want to remember?">${escapeHTML(log?.notes || "")}</textarea></div><div class="form-actions"><button class="button" type="submit">${log ? "Save changes" : "Save workout"}</button><button class="button secondary" type="button" data-action="cancel-edit">Cancel</button>${log ? `<button class="button danger" type="button" data-action="delete-log" data-id="${escapeHTML(log.id)}">Delete workout</button>` : ""}</div><p class="form-hint">The log cannot see your form. Stop a movement that causes sharp pain and ask a trainer for a live check.</p></form></section>
+      <section class="panel panel-pad section-gap"><div class="panel-header"><div><h2 class="panel-title">Templates from this plan</h2><p class="panel-subtitle">Choose a routine to prefill its planned exercises, then enter the sets and reps you completed.</p></div></div><div class="template-list">${templates.map((template) => `<button class="template-button" data-action="start-template" data-template="${template.id}"><b>${escapeHTML(template.title)}</b><small>${template.exercises.map((exercise) => escapeHTML(exercise.name)).join(" · ")}</small></button>`).join("")}</div></section>`;
   }
   function blankExercise(name = "", group = "Other", setCount = 1) { return { name, group, sets: Array.from({ length: setCount }, () => ({ weight: "", reps: "", rir: "" })) }; }
   function renderExerciseRow(exercise) {
@@ -466,12 +455,7 @@
     return checks;
   }
   function startTemplate(id) {
-    const template = STARTER_TEMPLATES.find((item) => item.id === id);
-    if (!template) return;
-    app.editingId = null;
-    app.pendingExercises = template.exercises.map(([name, group]) => blankExercise(name, group, 3));
-    app.pendingTitle = template.title;
-    routeTo("log");
+    startPlanSession(id);
   }
   function startPlanSession(letter) {
     app.editingId = null;

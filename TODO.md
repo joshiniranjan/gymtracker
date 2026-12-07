@@ -13,3 +13,5 @@
 - [x] **Split update validation:** Chromium checks passed for all four muscle-gain sessions and dates, recovery/rest check-offs, the unchanged weight-loss A/B plan, plan-based logging, synthetic Dec 3–4 history preservation, all eight local photo assets displayed above their movement details, and the 390 px phone layout.
 
 - [x] **Split update release:** Pushed to `main`; GitHub Pages workflow succeeded and the live page plus all eight photo assets returned HTTP 200.
+- [x] **Exact split alignment:** Chromium verified that plan cards, date schedule and muscle-gain Workout log templates show only the user's four specified workout names and exercise lists, with matching photo and instruction aliases; selecting a log template prefills the matching title and exercises.
+- [x] **Preservation check:** Chromium verified the weight-loss A/B sessions remain unchanged and synthetic Dec 3–4 historical entries retain their titles, exercise names and set data through migration; no private measurements or starter data were added to the public source.
