@@ -15,3 +15,4 @@
 - [x] **Split update release:** Pushed to `main`; GitHub Pages workflow succeeded and the live page plus all eight photo assets returned HTTP 200.
 - [x] **Exact split alignment:** Chromium verified that plan cards, date schedule and muscle-gain Workout log templates show only the user's four specified workout names and exercise lists, with matching photo and instruction aliases; selecting a log template prefills the matching title and exercises.
 - [x] **Preservation check:** Chromium verified the weight-loss A/B sessions remain unchanged and synthetic Dec 3–4 historical entries retain their titles, exercise names and set data through migration; no private measurements or starter data were added to the public source.
+- [x] **Three-set progression:** Chromium verified all muscle-gain movements and plan-based log templates prefill 3 sets during training weeks and 2 lighter sets in Week 8; weight-loss set counts remain unchanged.

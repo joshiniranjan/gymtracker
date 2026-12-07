@@ -215,10 +215,14 @@
   }
   function weekTemplate(week) { return week % 2 === 1 ? ["A", "B", "A"] : ["B", "A", "B"]; }
   function phaseFor(week) { return PHASES.find((phase) => week >= phase.start && week <= phase.end) || PHASES[0]; }
-  function setsFor(week, exercise) {
+  function setsFor(week, exercise, profile = activeProfile()) {
     if (week === 8) return 2;
+    if (profile.goal === "gain") return 3;
     if (["Biceps", "Triceps", "Core"].includes(exercise.group)) return week >= 5 && week < 8 ? 2 : 2;
     return week >= 9 ? 3 : (week >= 5 ? 2 : 2);
+  }
+  function setPrescription(profile, week) {
+    return profile.goal === "gain" ? (week === 8 ? "2 lighter sets" : "3 working sets") : phaseFor(week).sets;
   }
   function sessionForDate(date, profile = activeProfile()) {
     const elapsed = dayOffset(date, profile.startDate || todayISO());
@@ -332,6 +336,7 @@
     const done = checkedCount(tasks, date, profile.id);
     const week = currentWeek(profile, date);
     const phase = phaseFor(week);
+    const setLabel = setPrescription(profile, week);
     const nextSession = sessionForDate(date, profile);
     const startsIn = dayOffset(date, profile.startDate || todayISO());
     const startsBeforeToday = startsIn < 0;
@@ -341,7 +346,7 @@
     const alert = reminderBanner(date, profile);
     const checkText = tasks.length ? `${done} of ${tasks.length} checked off` : `Starts ${formatDate(profile.startDate, { month: "short", day: "numeric" })}`;
     const dayTitle = startsBeforeToday ? (startsIn === -1 ? "Your plan starts tomorrow" : `Your plan starts ${formatDate(profile.startDate, { month: "short", day: "numeric" })}`) : (nextSession ? sessionTitle(nextSession, profile) : (movementToday ? (profile.goal === "loss" ? "A brisk walk today" : "Easy recovery movement") : "Full rest day"));
-    const dayDetails = startsBeforeToday ? "Use today to get ready. Your first planned session is on the selected start date." : `${phase.name} · ${phase.sets} · ${phase.effort}.`;
+    const dayDetails = startsBeforeToday ? "Use today to get ready. Your first planned session is on the selected start date." : `${phase.name} · ${setLabel} · ${phase.effort}.`;
     return `<div class="page-heading"><div><div class="eyebrow">${formatDate(date, { weekday: "long", month: "long", day: "numeric" }).toUpperCase()}</div><h1>Today, keep it simple.</h1><p>${profile.goal === "gain" ? "Build muscle with steady lifts and regular meals." : "Build strength while making food and movement habits easier to repeat."}</p></div><div class="heading-actions"><button class="button secondary" data-route="checklist">Open checklist</button><button class="button" data-action="new-log">＋ Log workout</button></div></div>
       ${profileButtons()}
       ${alert}
@@ -367,8 +372,8 @@
     const labels = { breakfast: "Breakfast", lunch: "Lunch", snack: "Snack", dinner: "Dinner" };
     return `<div class="meal-grid">${Object.entries(menu).map(([key, value]) => `<article class="meal-card"><span>${labels[key].toUpperCase()}</span><p>${escapeHTML(value)}</p></article>`).join("")}</div>`;
   }
-  function renderPlanExercise(exercise, letter, week) {
-    const sets = setsFor(week, exercise);
+  function renderPlanExercise(exercise, letter, week, profile) {
+    const sets = setsFor(week, exercise, profile);
     return `<div class="routine-row"><span class="routine-dot"></span><div><b>${escapeHTML(exercise.name)}</b>${renderExercisePhoto(exercise.name)}<small>${escapeHTML(exercise.group)} · ${sets} sets × ${escapeHTML(exercise.reps)} reps</small><small class="routine-cue">${escapeHTML(exercise.cue)}</small>${renderExerciseSteps(exercise.name)}</div></div>`;
   }
   function renderExercisePhoto(name) {
@@ -391,6 +396,7 @@
     const week = Math.max(1, Math.min(12, app.activeWeek || currentWeek(profile)));
     const phase = phaseFor(week);
     const gain = profile.goal === "gain";
+    const setLabel = setPrescription(profile, week);
     const summary = gain ? "Use a four-session push/pull/legs/shoulders split with recovery between sessions. Keep meals regular; if strength and body weight stay flat for several weeks, add one nourishing snack or slightly larger meal." : "Keep strength training three days each week and add brisk walks gradually. Use a modest portion change rather than skipping meals or crash dieting.";
     const trainingDays = weekTemplate(week);
     const weekStart = addDaysISO(profile.startDate || todayISO(), (week - 1) * 7);
@@ -410,15 +416,15 @@
       const split = gain ? GAIN_SPLIT[letter] : null;
       const title = split ? split.title : `Workout ${letter}`;
       const exercises = exercisesForSession(letter, profile);
-      return `<section class="routine-card"><div class="routine-heading"><div><span class="eyebrow">${split ? split.focus : "FULL BODY"}</span><h3>${escapeHTML(title)}</h3></div><button class="button small secondary" data-action="start-plan" data-session="${letter}">Log this workout</button></div><p class="routine-note">${escapeHTML(phase.sets)} · ${escapeHTML(phase.effort)}.</p>${exercises.map((exercise) => renderPlanExercise(exercise, letter, week)).join("")}</section>`;
+      return `<section class="routine-card"><div class="routine-heading"><div><span class="eyebrow">${split ? split.focus : "FULL BODY"}</span><h3>${escapeHTML(title)}</h3></div><button class="button small secondary" data-action="start-plan" data-session="${letter}">Log this workout</button></div><p class="routine-note">${escapeHTML(setLabel)} · ${escapeHTML(phase.effort)}.</p>${exercises.map((exercise) => renderPlanExercise(exercise, letter, week, profile)).join("")}</section>`;
     };
     return `<div class="page-heading"><div><div class="eyebrow">YOUR TWO 12-WEEK GOALS</div><h1>Plans & Nepalese meals</h1><p>Switch goals any time. The strength routine is balanced for beginners; food and walking emphasis changes by goal.</p></div><button class="button secondary" data-action="import-json">Import your starting data</button></div>${profileButtons()}
       <section class="goal-summary"><div><span class="week-badge">WEEK ${week} / 12</span><h2>${gain ? "Muscle gain" : "Weight loss"}</h2><p>${escapeHTML(summary)}</p></div><div class="goal-summary-stat"><b>${gain ? "BUILD" : "BUILD + MOVE"}</b><small>${escapeHTML(profile.label)}</small></div></section>
       ${profileForm}
-      <section class="panel panel-pad plan-week-panel"><div class="panel-header"><div><h2 class="panel-title">Your seven-day routine</h2><p class="panel-subtitle">${gain ? "Four lifting sessions, two easy recovery days and one full rest day. Your split starts on the selected date." : "Three nonconsecutive full-body lifting days, three brisk-walk days and one full rest day."}</p></div><span class="pill">${escapeHTML(phase.name.toUpperCase())}</span></div><div class="week-picker">${Array.from({ length: 12 }, (_, index) => `<button class="week-button ${week === index + 1 ? "active" : ""}" data-action="select-week" data-week="${index + 1}">W${String(index + 1).padStart(2, "0")}</button>`).join("")}</div><div class="schedule-strip">${schedule}</div>${renderActivityGuide(gain)}<div class="notice"><b>Week ${week}: ${escapeHTML(phase.name)}.</b> ${escapeHTML(phase.sets)}; ${escapeHTML(phase.effort)}. If a movement hurts or your form changes, stop and ask a qualified trainer to check it.</div></section>
+      <section class="panel panel-pad plan-week-panel"><div class="panel-header"><div><h2 class="panel-title">Your seven-day routine</h2><p class="panel-subtitle">${gain ? "Four lifting sessions, two easy recovery days and one full rest day. Your split starts on the selected date." : "Three nonconsecutive full-body lifting days, three brisk-walk days and one full rest day."}</p></div><span class="pill">${escapeHTML(phase.name.toUpperCase())}</span></div><div class="week-picker">${Array.from({ length: 12 }, (_, index) => `<button class="week-button ${week === index + 1 ? "active" : ""}" data-action="select-week" data-week="${index + 1}">W${String(index + 1).padStart(2, "0")}</button>`).join("")}</div><div class="schedule-strip">${schedule}</div>${renderActivityGuide(gain)}<div class="notice"><b>Week ${week}: ${escapeHTML(phase.name)}.</b> ${escapeHTML(setLabel)}; ${escapeHTML(phase.effort)}. If a movement hurts, your form changes, or recovery is poor, reduce the load or stop and ask a qualified trainer to check it.</div></section>
       <div class="routine-grid">${gain ? ["A", "B", "C", "D"].map(routine).join("") : `${routine("A")}${routine("B")}`}</div>
       <section class="panel panel-pad plan-section"><div class="panel-header"><div><h2 class="panel-title">Simple Nepalese meal rotation</h2><p class="panel-subtitle">Example day-one menu from your plan start; rotate familiar choices and swap protein sources to match preference and budget.</p></div><span class="pill">${gain ? "SUPPORT TRAINING" : "STEADY PORTIONS"}</span></div>${menuPreview(profile, profile.startDate)}<div class="meal-guidance"><div><b>${gain ? "For muscle gain" : "For gradual fat loss"}</b><p>${gain ? "Include a protein source at each meal. Keep dal-bhat, roti, chiura, fruit and dairy in the mix; add an extra snack if you need more energy to train and recover." : "Keep dal-bhat in the menu. Start with more tarkari/saag, a regular serving of dal or another protein, and a moderate rice/roti portion. Reduce sugary drinks and frequent fried snacks rather than banning foods."}</p></div><div><b>Easy protein swaps</b><p>Eggs, dal, chana, rajma, soybeans, tofu, paneer, dahi, milk, chicken or fish. Choose the options that fit your diet.</p></div></div></section>
-      <section class="simple-progress"><h2>How to progress over 12 weeks</h2><div class="progress-steps">${PHASES.map((item) => `<div class="progress-step ${week >= item.start && week <= item.end ? "current" : ""}"><span>WEEKS ${item.start}${item.end !== item.start ? `–${item.end}` : ""}</span><b>${escapeHTML(item.name)}</b><p>${escapeHTML(item.sets)}. ${escapeHTML(item.effort)}.</p></div>`).join("")}</div></section>
+      <section class="simple-progress"><h2>How to progress over 12 weeks</h2><div class="progress-steps">${PHASES.map((item) => `<div class="progress-step ${week >= item.start && week <= item.end ? "current" : ""}"><span>WEEKS ${item.start}${item.end !== item.start ? `–${item.end}` : ""}</span><b>${escapeHTML(item.name)}</b><p>${escapeHTML(setPrescription(profile, item.start))}. ${escapeHTML(item.effort)}.</p></div>`).join("")}</div></section>
       <p class="source-note">This is general guidance for healthy adults, not a medical diet prescription. Nepal's dietary guidance encourages variety, whole grains, vegetables, fruits, pulses, eggs/fish/poultry and dairy. Adults can build toward 150 minutes of moderate activity and at least two strength days weekly. <a href="https://www.fao.org/nutrition/education/food-dietary-guidelines/regions/countries/nepal/en/" target="_blank" rel="noreferrer">Nepal food guidance</a> · <a href="https://www.cdc.gov/physical-activity-basics/guidelines/adults.html" target="_blank" rel="noreferrer">CDC activity guidance</a> · <a href="https://acsm.org/resistance-training-guidelines-update-2026/" target="_blank" rel="noreferrer">ACSM resistance training guidance</a>.</p>
       <div class="notice">If either person is under 18, pregnant, managing a medical condition, recovering from an eating disorder, or has a history of injury, consult a qualified clinician before using a weight-loss or exercise plan. No exact calorie target is given because age, activity and health context are not known.</div>`;
   }
@@ -461,7 +467,7 @@
     app.editingId = null;
     const profile = activeProfile();
     const exercises = exercisesForSession(letter, profile);
-    app.pendingExercises = exercises.map((exercise) => blankExercise(exercise.name, exercise.group, setsFor(app.activeWeek || currentWeek(profile), exercise)));
+    app.pendingExercises = exercises.map((exercise) => blankExercise(exercise.name, exercise.group, setsFor(app.activeWeek || currentWeek(profile), exercise, profile)));
     app.pendingTitle = sessionTitle(letter, profile);
     routeTo("log");
   }
