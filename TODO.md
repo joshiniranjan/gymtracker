@@ -1,7 +1,7 @@
 # GymTracker — outcomes
 
 - [x] **Simpler mobile-friendly UI:** Today, Plans & meals, Daily checklist, Workout log, and History & progress views with compact mobile navigation.
-- [x] **Two 12-week profiles:** Muscle gain and gradual weight loss plans, optional private measurements, a plan start date and cautious progression. The weight-loss profile keeps its A/B full-body routine; muscle gain uses a four-day push/pull/legs/shoulders split.
+- [x] **Two 12-week profiles:** Muscle gain and gradual weight loss plans, optional private measurements, a plan start date and cautious progression. The weight-loss profile keeps its A/B full-body routine; muscle gain pairs Chest + biceps, Back + triceps, Legs + core, then Shoulders.
 - [x] **Nepalese meal suggestions:** Rotating breakfast, lunch, snack and dinner ideas using familiar local foods, without unsupported calorie prescriptions.
 - [x] **Daily completion tracking:** Date- and profile-specific workout, walk/recovery, planned-rest and meal check-offs saved locally.
 - [x] **Alerts:** An in-app missed-task banner after a configurable daily reminder time and optional browser notifications while the site is open and permission is allowed. Static GitHub Pages cannot guarantee alerts while closed.
@@ -16,4 +16,6 @@
 - [x] **Initial exact split alignment:** Chromium verified the earlier four-session list and matching log templates in commit `b49584f`; this baseline was subsequently expanded at the user's request to three exercises per workout.
 - [x] **Preservation check:** Chromium verified the weight-loss A/B sessions remain unchanged and synthetic Dec 3–4 historical entries retain their titles, exercise names and set data through migration; no private measurements or starter data were added to the public source.
 - [x] **Three-set progression:** Chromium verified all muscle-gain movements and plan-based log templates prefill 3 sets during training weeks and 2 lighter sets in Week 8; weight-loss set counts remain unchanged.
-- [x] **Three-exercise workouts:** Headless Chromium verified all four muscle-gain days have exactly three movements, all eight original exercises remain across the split, all twelve plan images load at 1152 × 768 with step-by-step instructions, and each log template prefills the matching title, exercises and planned sets. The separate weight-loss A/B catalog and templates remain unchanged; synthetic Dec 3–4 v1 logs retain their titles, exercise names and set data through migration. No horizontal overflow at 390 px.
+- [x] **Updated muscle pairings and user-entered logs:** The gain guide uses Chest + biceps, Back + triceps, Legs + core, and Shoulders, with three movements for each targeted group. Gain session buttons open a blank exercise entry; no unreported performance data is inferred. Weight-loss A/B content is unchanged.
+- [x] **Regression checks:** Chromium verified all 21 referenced photos and step instructions, gain plan labels and recovery schedule, blank gain logging, unchanged weight-loss A/B catalog/templates, synthetic Dec 3–4 history migration, and a 390 px layout with no horizontal overflow.
+- [ ] **Release:** Commit/push the verified revision and confirm GitHub Pages deploys; check the live app and photo assets.

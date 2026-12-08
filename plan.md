@@ -30,4 +30,4 @@ The dashboard contains weekly activity, recent sessions and coaching flags. The 
 
 ## Initial training context
 
-The two reported workouts emphasized chest and arm/shoulder pressing and isolation movements. The plan should add pulling/back, legs and hip hinges instead of defaulting to additional arm-isolation volume. Starter templates can prefill exercise names, but the user enters their personal performance data into the private browser log.
+The user reports Chest + biceps followed by Back + triceps. The muscle-gain guide now follows those pairings, then Legs + core and Shoulders, with three movements for each targeted group where paired. The user prefers to enter workouts after completion: muscle-gain logs start with a blank exercise row and never prefill performance data. Exercise cards remain optional photo-and-instruction references. Weight-loss A/B templates and existing private workout history must remain intact.

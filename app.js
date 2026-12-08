@@ -24,25 +24,34 @@
   };
 
   const GAIN_SPLIT = {
-    A: { title: "Chest + triceps", focus: "PUSH DAY", offset: 2, exercises: [
+    A: { title: "Chest + biceps", focus: "CHEST + BICEPS", offset: 0, exercises: [
       { name: "Chest press", group: "Chest", reps: "8–12", cue: "Use a comfortable range and keep 2–3 good reps in reserve." },
       { name: "Incline chest press", group: "Chest", reps: "8–12", cue: "Choose a modest incline; stop if the shoulder pinches." },
-      { name: "Triceps pushdown", group: "Triceps", reps: "10–15", cue: "Keep elbows still and finish without locking hard." }
+      { name: "Pec-deck chest fly", group: "Chest", reps: "10–15", cue: "Use a light load and stop at a comfortable chest stretch." },
+      { name: "Incline dumbbell curl", group: "Biceps", reps: "10–15", cue: "Use light dumbbells and lower each rep slowly." },
+      { name: "Hammer curl", group: "Biceps", reps: "10–15", cue: "Keep palms facing each other and elbows near your sides." },
+      { name: "Concentration curl", group: "Biceps", reps: "10–15", cue: "Brace your upper arm gently on your thigh and avoid swinging." }
     ] },
-    B: { title: "Back + biceps", focus: "PULL DAY", offset: 3, exercises: [
-      { name: "Seated cable row", group: "Back", reps: "8–12", cue: "Stay tall and avoid rocking your torso." },
+    B: { title: "Back + triceps", focus: "BACK + TRICEPS", offset: 2, exercises: [
       { name: "Lat pulldown", group: "Back", reps: "8–12", cue: "Pull in front toward your upper chest; never behind your neck." },
-      { name: "Incline dumbbell curl", group: "Biceps", reps: "10–15", cue: "Use light dumbbells and lower each rep slowly." }
+      { name: "Seated cable row", group: "Back", reps: "8–12", cue: "Stay tall and avoid rocking your torso." },
+      { name: "Chest-supported dumbbell row", group: "Back", reps: "8–12", cue: "Keep your chest on the bench and pull without shrugging." },
+      { name: "Triceps pushdown", group: "Triceps", reps: "10–15", cue: "Keep elbows still and finish without locking hard." },
+      { name: "Overhead triceps extension", group: "Triceps", reps: "10–15", cue: "Use a light load and a pain-free range." },
+      { name: "Close-grip push-up", group: "Triceps", reps: "8–12", cue: "Use a high, stable bench to make the movement easier; keep elbows close." }
     ] },
-    C: { title: "Legs + core", focus: "LOWER BODY", offset: 5, exercises: [
+    C: { title: "Legs + core", focus: "LEGS + CORE", offset: 4, exercises: [
       { name: "Leg press", group: "Legs", reps: "8–12", cue: "Whole foot planted; use a comfortable depth." },
-      { name: "Dumbbell Romanian deadlift", group: "Hips / glutes", reps: "8–12", cue: "Keep dumbbells close and hinge with a long, neutral back." },
-      { name: "Plank", group: "Core", reps: "20–40 sec", cue: "Start from knees if needed; stop when you can no longer hold a steady position." }
+      { name: "Dumbbell Romanian deadlift", group: "Legs", reps: "8–12", cue: "Keep dumbbells close and hinge with a long, neutral back; feel the hamstrings and glutes working." },
+      { name: "Seated leg curl", group: "Legs", reps: "10–15", cue: "Align your knees with the machine pivot and return the weight slowly." },
+      { name: "Plank", group: "Core", reps: "20–40 sec", cue: "Start from knees if needed; stop when you can no longer hold a steady position." },
+      { name: "Dead bug", group: "Core", reps: "8–12 / side", cue: "Move opposite arm and leg only while your back stays steady." },
+      { name: "Pallof press", group: "Core", reps: "10–12 / side", cue: "Stand side-on to the cable and resist rotation as you press." }
     ] },
-    D: { title: "Shoulders + arms", focus: "SHOULDERS & ARMS", offset: 0, exercises: [
+    D: { title: "Shoulders", focus: "SHOULDERS", offset: 6, exercises: [
       { name: "Seated dumbbell press", group: "Shoulders", reps: "8–12", cue: "Use a light load and a comfortable range." },
       { name: "Dumbbell lateral raise", group: "Shoulders", reps: "10–15", cue: "Use very light dumbbells and avoid swinging or shrugging." },
-      { name: "Overhead triceps extension", group: "Triceps", reps: "10–15", cue: "Use a light load and a pain-free range." }
+      { name: "Face pull", group: "Shoulders", reps: "12–15", cue: "Pull the rope toward your face with elbows out and shoulders relaxed." }
     ] }
   };
   const EXERCISE_PHOTOS = {
@@ -54,9 +63,18 @@
     "Dumbbell lateral raise": "dumbbell-lateral-raise.jpg",
     "Seated dumbbell press": "seated-dumbbell-press.jpg",
     "Incline chest press": "incline-chest-press.jpg",
+    "Pec-deck chest fly": "pec-deck-chest-fly.jpg",
+    "Close-grip push-up": "close-grip-push-up.jpg",
+    "Chest-supported dumbbell row": "chest-supported-dumbbell-row.jpg",
     "Dumbbell incline biceps curl": "incline-dumbbell-curl.jpg",
     "Incline dumbbell curl": "incline-dumbbell-curl.jpg",
+    "Hammer curl": "hammer-curl.jpg",
+    "Concentration curl": "concentration-curl.jpg",
     "Seated cable row": "seated-cable-row.jpg",
+    "Seated leg curl": "seated-leg-curl.jpg",
+    "Dead bug": "dead-bug.jpg",
+    "Pallof press": "pallof-press.jpg",
+    "Face pull": "face-pull.jpg",
     "Cable triceps pushdown": "triceps-pushdown.jpg",
     "Triceps pushdown": "triceps-pushdown.jpg",
     "Overhead tricep extension": "overhead-triceps-extension.jpg",
@@ -73,6 +91,12 @@
     "Leg press": ["Adjust the seat and start with a light load; place your whole foot on the platform, about hip-width apart.", "Brace gently and lower the platform until your knees bend comfortably while your hips and back stay against the pad.", "Push through the middle of your feet and straighten your legs without locking your knees.", "Return slowly; stop before the weight stack rests between reps."],
     "Standing calf raise": ["Stand on a flat floor or stable step with feet about hip-width apart; hold a rail or machine for balance.", "Keep knees soft and rise by pressing through the balls of both feet.", "Pause briefly near the top without rolling your ankles outward.", "Lower slowly until you feel a gentle calf stretch; use a flat floor if a step feels unstable."],
     "Face pull": ["Set a cable rope around upper-chest or face height and choose a light load.", "Stand tall, hold the rope ends, and step back until the cable is gently taut.", "Pull toward your face with elbows out and thumbs moving back; avoid shrugging or arching.", "Return slowly with control. Ask a trainer to check the setup if unsure."],
+    "Pec-deck chest fly": ["Adjust the seat so the handles or pads line up around mid-chest; sit back and plant your feet.", "Hold the handles with a soft bend in your elbows and keep your shoulders relaxed.", "Bring the handles together in front of your chest without leaning or forcing a deep stretch.", "Open slowly until you feel a comfortable chest stretch; stop if the shoulder pinches."],
+    "Close-grip push-up": ["Use a stable bench or fixed bar high enough that you can keep good form; place hands a little narrower than shoulder-width.", "Make a straight line from head to heels and brace gently; use a higher support or wall if needed.", "Lower your chest toward the support with elbows close to your sides and wrists comfortable.", "Press away smoothly without sagging or locking hard; stop if your wrist or shoulder hurts."],
+    "Chest-supported dumbbell row": ["Set an incline bench to a modest angle and brace your chest against the pad with feet stable.", "Hold light dumbbells beneath your shoulders with arms comfortably long and neck relaxed.", "Pull elbows toward your lower ribs without lifting your chest or shrugging.", "Lower the dumbbells slowly until arms are long again; avoid swinging."],
+    "Seated leg curl": ["Adjust the seat so your knees line up with the machine's pivot and the ankle pad sits just above your heels.", "Secure the thigh pad comfortably and sit with your back supported; start with a light load.", "Bend your knees to curl the pad down and back without lifting your hips.", "Return slowly to a comfortable start position and keep the weight stack controlled."],
+    "Dead bug": ["Lie on your back with knees above hips and arms reaching up; gently brace so your lower back stays steady.", "Slowly extend one arm and the opposite leg only as far as you can without your back arching.", "Return to the start and alternate sides while breathing normally.", "Shorten the range or tap one heel down if you cannot keep a steady trunk position."],
+    "Pallof press": ["Set a cable handle around chest height with light resistance; stand side-on with feet stable.", "Hold the handle with both hands at your chest and brace gently without holding your breath.", "Press your hands forward while keeping your chest and hips facing ahead; resist being pulled around.", "Bring hands back slowly and complete the same reps facing the other direction."],
     "Chest press": ["Set the seat so the handles line up around mid-chest; plant your feet and keep your back on the pad.", "Hold the handles with wrists straight and shoulders relaxed down.", "Press forward smoothly; stop just before your elbows lock.", "Bring the handles back slowly until your elbows reach a comfortable position beside your torso."],
     "Seated cable row": ["Sit tall with feet supported and knees slightly bent; take the handle with arms extended comfortably.", "Brace your middle and pull your elbows toward your hips without leaning back.", "Pause briefly with shoulder blades gently drawn back.", "Let the cable pull your arms forward slowly without rounding or rocking."],
     "Dumbbell Romanian deadlift": ["Stand with feet about hip-width apart, soft knees, and light dumbbells close to your thighs.", "Keep your back long; push your hips backward as the dumbbells slide down your legs.", "Stop when you feel a gentle hamstring stretch—do not chase the floor or round your back.", "Push the floor away and bring your hips forward to stand tall; do not lean back."],
@@ -245,7 +269,7 @@
   function movementForDate(date, profile = activeProfile()) {
     const elapsed = dayOffset(date, profile.startDate || todayISO());
     if (elapsed < 0) return false;
-    return profile.goal === "gain" ? [1, 4].includes(elapsed % 7) : [1, 3, 5].includes(elapsed % 7);
+    return profile.goal === "gain" ? [1, 3].includes(elapsed % 7) : [1, 3, 5].includes(elapsed % 7);
   }
   function menuForDate(profile, date) {
     const weekday = new Date(`${date}T12:00:00`).getDay();
@@ -426,7 +450,7 @@
       const split = gain ? GAIN_SPLIT[letter] : null;
       const title = split ? split.title : `Workout ${letter}`;
       const exercises = exercisesForSession(letter, profile);
-      return `<section class="routine-card"><div class="routine-heading"><div><span class="eyebrow">${split ? split.focus : "FULL BODY"}</span><h3>${escapeHTML(title)}</h3></div><button class="button small secondary" data-action="start-plan" data-session="${letter}">Log this workout</button></div><p class="routine-note">${escapeHTML(setLabel)} · ${escapeHTML(phase.effort)}.</p>${exercises.map((exercise) => renderPlanExercise(exercise, letter, week, profile)).join("")}</section>`;
+      return `<section class="routine-card"><div class="routine-heading"><div><span class="eyebrow">${split ? split.focus : "FULL BODY"}</span><h3>${escapeHTML(title)}</h3></div><button class="button small secondary" data-action="start-plan" data-session="${letter}">${gain ? "Log after workout" : "Log this workout"}</button></div><p class="routine-note">${escapeHTML(setLabel)} · ${escapeHTML(phase.effort)}.</p>${exercises.map((exercise) => renderPlanExercise(exercise, letter, week, profile)).join("")}</section>`;
     };
     return `<div class="page-heading"><div><div class="eyebrow">YOUR TWO 12-WEEK GOALS</div><h1>Plans & Nepalese meals</h1><p>Switch goals any time. The strength routine is balanced for beginners; food and walking emphasis changes by goal.</p></div><button class="button secondary" data-action="import-json">Import your starting data</button></div>${profileButtons()}
       <section class="goal-summary"><div><span class="week-badge">WEEK ${week} / 12</span><h2>${gain ? "Muscle gain" : "Weight loss"}</h2><p>${escapeHTML(summary)}</p></div><div class="goal-summary-stat"><b>${gain ? "BUILD" : "BUILD + MOVE"}</b><small>${escapeHTML(profile.label)}</small></div></section>
@@ -447,9 +471,9 @@
     const templates = profile.goal === "gain"
       ? Object.entries(GAIN_SPLIT).map(([id, split]) => ({ id, title: split.title, exercises: split.exercises }))
       : Object.entries(WORKOUTS).map(([id, exercises]) => ({ id, title: `Workout ${id}`, exercises }));
-    return `<div class="page-heading"><div><div class="eyebrow">WORKOUT HISTORY</div><h1>${log ? "Edit workout" : "Log a workout"}</h1><p>Current plan: ${escapeHTML(profile.label)}. Enter the loads, sets and reps you actually did.</p></div><div class="workout-tools"><button class="button secondary" data-action="export-csv">Export CSV</button><button class="button secondary" data-action="import-json">Import backup</button></div></div>
+    return `<div class="page-heading"><div><div class="eyebrow">WORKOUT HISTORY</div><h1>${log ? "Edit workout" : "Log a workout"}</h1><p>${profile.goal === "gain" ? "Add the exercises and sets/reps you actually completed; the entry starts blank so you can record your real session." : `Current plan: ${escapeHTML(profile.label)}. Enter the loads, sets and reps you actually did.`}</p></div><div class="workout-tools"><button class="button secondary" data-action="export-csv">Export CSV</button><button class="button secondary" data-action="import-json">Import backup</button></div></div>
       <section class="panel form-panel"><form id="workout-form"><input type="hidden" name="logId" value="${log ? escapeHTML(log.id) : ""}"><input type="hidden" name="profileId" value="${escapeHTML(log?.profileId || profile.id)}"><div class="form-grid"><div class="field"><label for="workout-date">Date</label><input id="workout-date" name="date" type="date" value="${escapeHTML(log?.date || todayISO())}" required></div><div class="field"><label for="workout-title">Session name</label><input id="workout-title" name="title" type="text" maxlength="80" placeholder="e.g. Chest + triceps" value="${escapeHTML(startingTitle)}" required></div></div><hr class="form-divider"><div class="panel-header"><div><h2 class="panel-title">Exercises and sets</h2><p class="panel-subtitle">Load in kg. For dumbbells, add “per hand” in notes if that is how you record them.</p></div><button type="button" class="button small secondary" data-action="add-exercise">＋ Exercise</button></div><div class="exercise-list" id="exercise-list">${startingExercises.map(renderExerciseRow).join("")}</div><hr class="form-divider"><label class="check-row"><input type="checkbox" name="pain" ${log?.pain ? "checked" : ""}> I felt pain or unusual discomfort during this session.</label><div class="field section-gap"><label for="workout-notes">Notes (optional)</label><textarea id="workout-notes" name="notes" maxlength="500" placeholder="How did it feel? What do you want to remember?">${escapeHTML(log?.notes || "")}</textarea></div><div class="form-actions"><button class="button" type="submit">${log ? "Save changes" : "Save workout"}</button><button class="button secondary" type="button" data-action="cancel-edit">Cancel</button>${log ? `<button class="button danger" type="button" data-action="delete-log" data-id="${escapeHTML(log.id)}">Delete workout</button>` : ""}</div><p class="form-hint">The log cannot see your form. Stop a movement that causes sharp pain and ask a trainer for a live check.</p></form></section>
-      <section class="panel panel-pad section-gap"><div class="panel-header"><div><h2 class="panel-title">Templates from this plan</h2><p class="panel-subtitle">Choose a routine to prefill its planned exercises, then enter the sets and reps you completed.</p></div></div><div class="template-list">${templates.map((template) => `<button class="template-button" data-action="start-template" data-template="${template.id}"><b>${escapeHTML(template.title)}</b><small>${template.exercises.map((exercise) => escapeHTML(exercise.name)).join(" · ")}</small></button>`).join("")}</div></section>`;
+      ${profile.goal === "gain" ? `<p class="form-hint section-gap">Tip: choose the muscle group for each exercise, then add one row per set. For the selected plan day, you can use the routine cards as optional exercise references—only log what you actually did.</p>` : `<section class="panel panel-pad section-gap"><div class="panel-header"><div><h2 class="panel-title">Templates from this plan</h2><p class="panel-subtitle">Choose a routine to prefill its planned exercises, then enter the sets and reps you completed.</p></div></div><div class="template-list">${templates.map((template) => `<button class="template-button" data-action="start-template" data-template="${template.id}"><b>${escapeHTML(template.title)}</b><small>${template.exercises.map((exercise) => escapeHTML(exercise.name)).join(" · ")}</small></button>`).join("")}</div></section>`}`;
   }
   function blankExercise(name = "", group = "Other", setCount = 1) { return { name, group, sets: Array.from({ length: setCount }, () => ({ weight: "", reps: "", rir: "" })) }; }
   function renderExerciseRow(exercise) {
@@ -477,7 +501,9 @@
     app.editingId = null;
     const profile = activeProfile();
     const exercises = exercisesForSession(letter, profile);
-    app.pendingExercises = exercises.map((exercise) => blankExercise(exercise.name, exercise.group, setsFor(app.activeWeek || currentWeek(profile), exercise, profile)));
+    app.pendingExercises = profile.goal === "gain"
+      ? [blankExercise()]
+      : exercises.map((exercise) => blankExercise(exercise.name, exercise.group, setsFor(app.activeWeek || currentWeek(profile), exercise, profile)));
     app.pendingTitle = sessionTitle(letter, profile);
     routeTo("log");
   }
