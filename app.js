@@ -144,7 +144,7 @@
     state: loadState(),
     route: location.hash.replace("#", "") || "dashboard",
     activeWeek: 1,
-    checklistDate: todayISO(),
+    checklistDate: yesterdayISO(),
     editingId: null,
     pendingExercises: null,
     pendingTitle: "",
@@ -154,6 +154,11 @@
 
   function todayISO() {
     const date = new Date();
+    return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  }
+  function yesterdayISO() {
+    const date = new Date();
+    date.setDate(date.getDate() - 1);
     return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   }
   function tomorrowISO() {
@@ -389,8 +394,7 @@
 
   function renderChecklist() {
     const profile = activeProfile();
-    let date = app.checklistDate || todayISO();
-    if (dayOffset(date, profile.startDate || todayISO()) < 0) date = app.checklistDate = profile.startDate;
+    const date = app.checklistDate || yesterdayISO();
     const tasks = tasksFor(date, profile);
     const done = checkedCount(tasks, date, profile.id);
     const percent = tasks.length ? Math.round(done / tasks.length * 100) : 0;
