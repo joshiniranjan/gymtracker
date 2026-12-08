@@ -32,7 +32,7 @@
       { name: "Hammer curl", group: "Biceps", reps: "10–15", cue: "Keep palms facing each other and elbows near your sides." },
       { name: "Concentration curl", group: "Biceps", reps: "10–15", cue: "Brace your upper arm gently on your thigh and avoid swinging." }
     ] },
-    B: { title: "Back + triceps", focus: "BACK + TRICEPS", offset: 2, exercises: [
+    B: { title: "Back + triceps", focus: "BACK + TRICEPS", offset: 1, exercises: [
       { name: "Lat pulldown", group: "Back", reps: "8–12", cue: "Pull in front toward your upper chest; never behind your neck." },
       { name: "Seated cable row", group: "Back", reps: "8–12", cue: "Stay tall and avoid rocking your torso." },
       { name: "Chest-supported dumbbell row", group: "Back", reps: "8–12", cue: "Keep your chest on the bench and pull without shrugging." },
@@ -40,7 +40,7 @@
       { name: "Overhead triceps extension", group: "Triceps", reps: "10–15", cue: "Use a light load and a pain-free range." },
       { name: "Close-grip push-up", group: "Triceps", reps: "8–12", cue: "Use a high, stable bench to make the movement easier; keep elbows close." }
     ] },
-    C: { title: "Legs + core", focus: "LEGS + CORE", offset: 4, exercises: [
+    C: { title: "Legs + core", focus: "LEGS + CORE", offset: 3, exercises: [
       { name: "Leg press", group: "Legs", reps: "8–12", cue: "Whole foot planted; use a comfortable depth." },
       { name: "Dumbbell Romanian deadlift", group: "Legs", reps: "8–12", cue: "Keep dumbbells close and hinge with a long, neutral back; feel the hamstrings and glutes working." },
       { name: "Seated leg curl", group: "Legs", reps: "10–15", cue: "Align your knees with the machine pivot and return the weight slowly." },
@@ -48,7 +48,7 @@
       { name: "Dead bug", group: "Core", reps: "8–12 / side", cue: "Move opposite arm and leg only while your back stays steady." },
       { name: "Pallof press", group: "Core", reps: "10–12 / side", cue: "Stand side-on to the cable and resist rotation as you press." }
     ] },
-    D: { title: "Shoulders", focus: "SHOULDERS", offset: 6, exercises: [
+    D: { title: "Shoulders", focus: "SHOULDERS", offset: 5, exercises: [
       { name: "Seated dumbbell press", group: "Shoulders", reps: "8–12", cue: "Use a light load and a comfortable range." },
       { name: "Dumbbell lateral raise", group: "Shoulders", reps: "10–15", cue: "Use very light dumbbells and avoid swinging or shrugging." },
       { name: "Face pull", group: "Shoulders", reps: "12–15", cue: "Pull the rope toward your face with elbows out and shoulders relaxed." }
@@ -161,6 +161,12 @@
     date.setDate(date.getDate() - 1);
     return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   }
+  function mondayISO(value) {
+    const date = new Date(`${value}T12:00:00`);
+    if (Number.isNaN(date.getTime())) return todayISO();
+    date.setDate(date.getDate() - ((date.getDay() + 6) % 7));
+    return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  }
   function tomorrowISO() {
     const date = new Date();
     date.setDate(date.getDate() + 1);
@@ -180,7 +186,7 @@
       goal: fallback.goal,
       weightKg: String(profile?.weightKg ?? profile?.weight ?? fallback.weightKg ?? ""),
       heightCm: String(profile?.heightCm ?? profile?.height ?? fallback.heightCm ?? ""),
-      startDate: typeof profile?.startDate === "string" ? profile.startDate : (fallback.startDate || todayISO())
+      startDate: mondayISO(typeof profile?.startDate === "string" ? profile.startDate : (fallback.startDate || todayISO()))
     };
   }
   function validLog(log) {
@@ -274,7 +280,7 @@
   function movementForDate(date, profile = activeProfile()) {
     const elapsed = dayOffset(date, profile.startDate || todayISO());
     if (elapsed < 0) return false;
-    return profile.goal === "gain" ? [1, 3].includes(elapsed % 7) : [1, 3, 5].includes(elapsed % 7);
+    return profile.goal === "gain" ? [2, 4].includes(elapsed % 7) : [1, 3, 5].includes(elapsed % 7);
   }
   function menuForDate(profile, date) {
     const weekday = new Date(`${date}T12:00:00`).getDay();
@@ -435,7 +441,7 @@
     const phase = phaseFor(week);
     const gain = profile.goal === "gain";
     const setLabel = setPrescription(profile, week);
-    const summary = gain ? "Use a four-session push/pull/legs/shoulders split with recovery between sessions. Keep meals regular; if strength and body weight stay flat for several weeks, add one nourishing snack or slightly larger meal." : "Keep strength training three days each week and add brisk walks gradually. Use a modest portion change rather than skipping meals or crash dieting.";
+    const summary = gain ? "Start Monday with Chest + biceps, then Back + triceps Tuesday, Legs + core Thursday and Shoulders Saturday. Keep recovery days between sessions." : "Start the week Monday with three nonconsecutive full-body lifting days and add brisk walks gradually. Use a modest portion change rather than skipping meals or crash dieting.";
     const trainingDays = weekTemplate(week);
     const weekStart = addDaysISO(profile.startDate || todayISO(), (week - 1) * 7);
     const schedule = Array.from({ length: 7 }, (_, offset) => {
@@ -443,13 +449,13 @@
       let activity;
       if (gain) {
         const session = Object.keys(GAIN_SPLIT).find((key) => GAIN_SPLIT[key].offset === offset);
-        activity = session ? sessionTitle(session, profile) : ([1, 4].includes(offset) ? "Easy recovery walk / mobility" : "Full rest");
+        activity = session ? sessionTitle(session, profile) : ([2, 4].includes(offset) ? "Easy recovery walk / mobility" : "Full rest");
       } else {
         activity = [0, 2, 4].includes(offset) ? `Workout ${trainingDays[offset / 2]}` : ([1, 3, 5].includes(offset) ? "Brisk walk 15–25 min" : "Full rest");
       }
       return `<div><b>${formatDate(date, { weekday: "short" }).toUpperCase()}</b><span>${escapeHTML(activity)}</span></div>`;
     }).join("");
-    const profileForm = `<form id="profile-form" class="profile-form"><div><h3>Your private starting point</h3><p>Optional measurements are saved only in this browser, not in the public repository.</p></div><label class="field"><span>Weight · kg</span><input type="number" name="weightKg" min="30" max="300" step="0.1" value="${escapeHTML(profile.weightKg)}" placeholder="kg"></label><label class="field"><span>Height · cm</span><input type="number" name="heightCm" min="100" max="240" step="1" value="${escapeHTML(profile.heightCm)}" placeholder="cm"></label><label class="field"><span>Plan start date</span><input type="date" name="startDate" value="${escapeHTML(profile.startDate || todayISO())}"></label><label class="field"><span>Daily reminder time</span><input type="time" name="reminderTime" value="${escapeHTML(app.state.reminders.time)}"></label><button class="button small" type="submit">Save settings</button></form>`;
+    const profileForm = `<form id="profile-form" class="profile-form"><div><h3>Your private starting point</h3><p>Optional measurements stay in this browser. A selected plan date is aligned to the Monday of that week.</p></div><label class="field"><span>Weight · kg</span><input type="number" name="weightKg" min="30" max="300" step="0.1" value="${escapeHTML(profile.weightKg)}" placeholder="kg"></label><label class="field"><span>Height · cm</span><input type="number" name="heightCm" min="100" max="240" step="1" value="${escapeHTML(profile.heightCm)}" placeholder="cm"></label><label class="field"><span>Plan start date (week begins Monday)</span><input type="date" name="startDate" value="${escapeHTML(profile.startDate || todayISO())}"></label><label class="field"><span>Daily reminder time</span><input type="time" name="reminderTime" value="${escapeHTML(app.state.reminders.time)}"></label><button class="button small" type="submit">Save settings</button></form>`;
     const routine = (letter) => {
       const split = gain ? GAIN_SPLIT[letter] : null;
       const title = split ? split.title : `Workout ${letter}`;
@@ -459,7 +465,7 @@
     return `<div class="page-heading"><div><div class="eyebrow">YOUR TWO 12-WEEK GOALS</div><h1>Plans & Nepalese meals</h1><p>Switch goals any time. The strength routine is balanced for beginners; food and walking emphasis changes by goal.</p></div><button class="button secondary" data-action="import-json">Import your starting data</button></div>${profileButtons()}
       <section class="goal-summary"><div><span class="week-badge">WEEK ${week} / 12</span><h2>${gain ? "Muscle gain" : "Weight loss"}</h2><p>${escapeHTML(summary)}</p></div><div class="goal-summary-stat"><b>${gain ? "BUILD" : "BUILD + MOVE"}</b><small>${escapeHTML(profile.label)}</small></div></section>
       ${profileForm}
-      <section class="panel panel-pad plan-week-panel"><div class="panel-header"><div><h2 class="panel-title">Your seven-day routine</h2><p class="panel-subtitle">${gain ? "Four lifting sessions, two easy recovery days and one full rest day. Your split starts on the selected date." : "Three nonconsecutive full-body lifting days, three brisk-walk days and one full rest day."}</p></div><span class="pill">${escapeHTML(phase.name.toUpperCase())}</span></div><div class="week-picker">${Array.from({ length: 12 }, (_, index) => `<button class="week-button ${week === index + 1 ? "active" : ""}" data-action="select-week" data-week="${index + 1}">W${String(index + 1).padStart(2, "0")}</button>`).join("")}</div><div class="schedule-strip">${schedule}</div>${renderActivityGuide(gain)}<div class="notice"><b>Week ${week}: ${escapeHTML(phase.name)}.</b> ${escapeHTML(setLabel)}; ${escapeHTML(phase.effort)}. If a movement hurts, your form changes, or recovery is poor, reduce the load or stop and ask a qualified trainer to check it.</div></section>
+      <section class="panel panel-pad plan-week-panel"><div class="panel-header"><div><h2 class="panel-title">Your seven-day routine</h2><p class="panel-subtitle">${gain ? "Starts Monday: Chest + biceps, Back + triceps, Legs + core, then Shoulders on Saturday, with recovery between sessions." : "Starts Monday: three nonconsecutive full-body lifting days, three brisk-walk days and one full rest day."}</p></div><span class="pill">${escapeHTML(phase.name.toUpperCase())}</span></div><div class="week-picker">${Array.from({ length: 12 }, (_, index) => `<button class="week-button ${week === index + 1 ? "active" : ""}" data-action="select-week" data-week="${index + 1}">W${String(index + 1).padStart(2, "0")}</button>`).join("")}</div><div class="schedule-strip">${schedule}</div>${renderActivityGuide(gain)}<div class="notice"><b>Week ${week}: ${escapeHTML(phase.name)}.</b> ${escapeHTML(setLabel)}; ${escapeHTML(phase.effort)}. If a movement hurts, your form changes, or recovery is poor, reduce the load or stop and ask a qualified trainer to check it.</div></section>
       <div class="routine-grid">${gain ? ["A", "B", "C", "D"].map(routine).join("") : `${routine("A")}${routine("B")}`}</div>
       <section class="panel panel-pad plan-section"><div class="panel-header"><div><h2 class="panel-title">Simple Nepalese meal rotation</h2><p class="panel-subtitle">Example day-one menu from your plan start; rotate familiar choices and swap protein sources to match preference and budget.</p></div><span class="pill">${gain ? "SUPPORT TRAINING" : "STEADY PORTIONS"}</span></div>${menuPreview(profile, profile.startDate)}<div class="meal-guidance"><div><b>${gain ? "For muscle gain" : "For gradual fat loss"}</b><p>${gain ? "Include a protein source at each meal. Keep dal-bhat, roti, chiura, fruit and dairy in the mix; add an extra snack if you need more energy to train and recover." : "Keep dal-bhat in the menu. Start with more tarkari/saag, a regular serving of dal or another protein, and a moderate rice/roti portion. Reduce sugary drinks and frequent fried snacks rather than banning foods."}</p></div><div><b>Easy protein swaps</b><p>Eggs, dal, chana, rajma, soybeans, tofu, paneer, dahi, milk, chicken or fish. Choose the options that fit your diet.</p></div></div></section>
       <section class="simple-progress"><h2>How to progress over 12 weeks</h2><div class="progress-steps">${PHASES.map((item) => `<div class="progress-step ${week >= item.start && week <= item.end ? "current" : ""}"><span>WEEKS ${item.start}${item.end !== item.start ? `–${item.end}` : ""}</span><b>${escapeHTML(item.name)}</b><p>${escapeHTML(setPrescription(profile, item.start))}. ${escapeHTML(item.effort)}.</p></div>`).join("")}</div></section>
@@ -579,7 +585,7 @@
       const form = event.target;
       profile.weightKg = form.elements.weightKg.value.trim();
       profile.heightCm = form.elements.heightCm.value.trim();
-      profile.startDate = form.elements.startDate.value || todayISO();
+      profile.startDate = mondayISO(form.elements.startDate.value || todayISO());
       const time = form.elements.reminderTime.value;
       if (time) app.state.reminders.time = time;
       saveState(); app.activeWeek = currentWeek(profile); render(); showToast("Plan settings saved on this device.");
