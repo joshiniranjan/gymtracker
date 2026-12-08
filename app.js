@@ -73,7 +73,7 @@
     "Seated cable row": "seated-cable-row.jpg",
     "Seated leg curl": "seated-leg-curl.jpg",
     "Dead bug": "dead-bug.jpg",
-    "Pallof press": "pallof-press.jpg",
+    "Pallof press": "pallof-core-press.jpg",
     "Face pull": "face-pull.jpg",
     "Cable triceps pushdown": "triceps-pushdown.jpg",
     "Triceps pushdown": "triceps-pushdown.jpg",
