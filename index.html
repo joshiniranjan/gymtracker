@@ -3,53 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#101719">
-  <meta name="description" content="A simple private workout and Nepalese meal planner with daily checklists for two 12-week goals.">
-  <title>GymTracker — Your simple 12-week plan</title>
+  <meta name="theme-color" content="#f5f4ef">
+  <meta name="description" content="Simple daily workout plans and timed Nepali meal schedules for muscle gain and gradual weight loss.">
+  <title>GymTracker — Daily plan</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./styles.css">
   <script src="./app.js" defer></script>
 </head>
 <body>
   <div class="app-shell">
-    <aside class="sidebar" aria-label="Main navigation">
-      <a class="brand" href="#dashboard" aria-label="GymTracker Today">
-        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="brand-name">GYM<span>TRACKER</span><small>YOUR 12-WEEK ROUTINE</small></span>
-      </a>
-      <div class="sidebar-caption">YOUR SPACE</div>
-      <nav class="side-nav">
-        <button class="nav-link active" data-route="dashboard"><span class="nav-icon">⌂</span><span>Today</span></button>
-        <button class="nav-link" data-route="plan"><span class="nav-icon">▦</span><span>Plans & meals</span></button>
-        <button class="nav-link" data-route="checklist"><span class="nav-icon">✓</span><span>Daily checklist</span></button>
-        <button class="nav-link" data-route="log"><span class="nav-icon">＋</span><span>Workout log</span></button>
-        <button class="nav-link" data-route="review"><span class="nav-icon">↗</span><span>History & progress</span></button>
-      </nav>
-      <div class="sidebar-bottom">
-        <div class="privacy-card"><span class="privacy-lock" aria-hidden="true">▣</span><div><b>Private on this device</b><small>Plans, check-offs and logs stay local</small></div></div>
-        <div class="sidebar-foot">BUILT FOR CONSISTENCY<br><span>VERSION 2.0</span></div>
-      </div>
-    </aside>
-
-    <main class="main-area">
-      <header class="topbar">
-        <div><div class="top-eyebrow"><span class="status-dot"></span> SIMPLE TRAINING PLAN <span class="slash">/</span> NEPALESE MEALS</div><div class="top-date" id="today-label"></div></div>
-        <div class="top-actions">
-          <label class="profile-select-wrap"><span class="sr-only">Choose a plan</span><select id="profile-select" aria-label="Choose a plan"><option value="muscle">Muscle gain</option><option value="fatloss">Weight loss</option></select></label>
-          <button class="icon-button" id="export-json" title="Download a private backup" aria-label="Download backup">⇩</button>
-        </div>
-      </header>
-      <section id="page-view" class="page-view" aria-live="polite"></section>
-    </main>
-
-    <nav class="mobile-nav" aria-label="Mobile navigation">
-      <button class="mobile-link active" data-route="dashboard"><span>⌂</span><small>Today</small></button>
-      <button class="mobile-link" data-route="plan"><span>▦</span><small>Plans</small></button>
-      <button class="mobile-link" data-route="checklist"><span>✓</span><small>Check</small></button>
-      <button class="mobile-link" data-route="log"><span>＋</span><small>Log</small></button>
-    </nav>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="GymTracker home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><b>GYM<span>TRACKER</span></b><small>YOUR DAILY PLAN</small></span></a>
+      <div class="top-actions"><label class="sr-only" for="profile-select">Choose a plan</label><select id="profile-select"><option value="muscle">Muscle gain</option><option value="fatloss">Weight loss</option></select><span class="local-note">Saved on this device</span></div>
+    </header>
+    <main id="app" class="page" aria-live="polite"><div class="loading"><span class="loader"></span>Preparing your weekly plan…</div></main>
+    <footer><span>GymTracker</span><span>Flexible plans · familiar foods · steady progress</span></footer>
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <input id="import-file" type="file" accept="application/json,.json" hidden>
 </body>
 </html>

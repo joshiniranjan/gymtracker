@@ -1,0 +1,117 @@
+{
+  "title": "Gradual fat-loss base program",
+  "audience": "Adult woman beginner; profile provided: 72 kg, 168 cm. Age and medical history not provided.",
+  "principles": [
+    "Build repeatable strength, walking, sleep, and satisfying meals. No calorie target, rapid-loss promise, or required weigh-in.",
+    "Use the plate and portion examples as flexible starting points. Adjust for hunger, activity, culture, budget, and clinician advice.",
+    "Food choices are interchangeable: dal/beans/eggs/tofu/chicken/fish for protein; bhat/roti/chiura/potato for starch; seasonal tarkari for vegetables."
+  ],
+  "portion_guide": {
+    "main_meal": "A flexible plate: about half vegetables, a palm-sized protein serving, and a cupped-hand serving of cooked rice or 1–2 roti. Add dal or dahi to appetite and preference.",
+    "breakfast": "Choose a protein food plus a grain or fruit/vegetable. Example portions are suggestions, not limits.",
+    "snack": "One small bowl/handful or a protein-plus-fruit combination; omit or enlarge based on hunger.",
+    "note": "No food is forbidden. Use cooking oil, salt, pickle, and sweets to taste; portions can vary."
+  },
+  "training": {
+    "week_schedule": [
+      {"day":"Monday","session":"Strength A","duration":"30–45 min","details":"Warm up 5–7 min; do Strength A movements; cool down with easy walking or comfortable mobility."},
+      {"day":"Tuesday","session":"Brisk walk + mobility","duration":"20–35 min","details":"Walk at a pace where talking is possible but singing is difficult; finish with 5 min comfortable mobility."},
+      {"day":"Wednesday","session":"Strength B","duration":"30–45 min","details":"Warm up 5–7 min; do Strength B movements."},
+      {"day":"Thursday","session":"Brisk walk","duration":"20–35 min","details":"Steady, conversational brisk pace; reduce pace or duration if needed."},
+      {"day":"Friday","session":"Strength A","duration":"30–45 min","details":"Repeat Strength A; use easier variation or lower effort if still sore."},
+      {"day":"Saturday","session":"Easy walk","duration":"15–30 min","details":"Comfortable pace; should feel restorative."},
+      {"day":"Sunday","session":"Full rest","duration":"Rest","details":"Normal light daily movement is fine; no planned workout."}
+    ],
+    "warmup": ["March in place 1–2 min","Shoulder rolls and arm circles","5–8 chair sit-to-stands","Hip hinges without weight","Easy practice reps of first exercise"],
+    "strength_A": [
+      {"movement":"Chair squat or bodyweight squat","sets_reps":"8–12 reps","cues":"Sit back to chair and stand; keep feet planted and knees tracking with toes."},
+      {"movement":"Incline push-up (wall, counter, or sturdy bench)","sets_reps":"6–12 reps","cues":"Body in a straight line; lower under control. Use a higher surface to make it easier."},
+      {"movement":"Backpack or band row","sets_reps":"8–12 reps each side (or both arms)","cues":"Pull elbow toward hip; keep shoulder relaxed and torso steady."},
+      {"movement":"Glute bridge","sets_reps":"10–15 reps","cues":"Lie on back, knees bent; lift hips without arching the low back."},
+      {"movement":"Dead bug, alternating heel tap","sets_reps":"6–10 each side","cues":"Brace gently; use a small range that keeps back comfortable."}
+    ],
+    "strength_B": [
+      {"movement":"Hip hinge / Romanian deadlift with backpack","sets_reps":"8–12 reps","cues":"Soften knees, push hips back, keep spine comfortable; start unloaded if unsure."},
+      {"movement":"Supported reverse lunge or low step-up","sets_reps":"6–10 each side","cues":"Hold a wall/chair; use shallow range or substitute chair squat if balance or knees require."},
+      {"movement":"Overhead press with light bottles or band","sets_reps":"8–12 reps","cues":"Press only through pain-free range; keep ribs comfortably stacked."},
+      {"movement":"Bird dog","sets_reps":"6–10 each side","cues":"Reach opposite arm and leg without twisting; shorten range as needed."},
+      {"movement":"Calf raise holding support","sets_reps":"10–15 reps","cues":"Rise and lower slowly; use comfortable range."}
+    ],
+    "effort_and_rest": "Use a comfortable controlled pace. Finish each set with about 2–4 good reps still possible; rest 60–120 seconds, longer if needed. Stop a set when form falters.",
+    "progression": [
+      {"weeks":"1–2","strength":"2 sets per movement, 8 reps (or lower end of range); learn technique. If very new, do one set in week 1.","walking":"Tue/Thu 15–20 min easy-brisk; Sat 10–20 min easy.","duration":"Strength about 25–35 min."},
+      {"weeks":"3–4","strength":"2 sets per movement; gradually add reps toward the listed range.","walking":"Tue/Thu 20–25 min; Sat 15–25 min easy.","duration":"Strength about 30–40 min."},
+      {"weeks":"5–8","strength":"2 sets; when all sets reach the top of the rep range with good form twice, add a small amount of backpack/band resistance or choose a slightly harder variation, then return to lower reps.","walking":"Tue/Thu 25–30 min; Sat 20–30 min easy.","duration":"Strength about 30–45 min."},
+      {"weeks":"9–12","strength":"Keep 2 sets; optional third set for first 2–3 movements if recovery is good. Continue gradual reps or small resistance increases, never both at once.","walking":"Tue/Thu 30–35 min; Sat 20–30 min easy.","duration":"Strength about 35–45 min."},
+      {"weeks":"13–18 optional","strength":"Repeat weeks 9–12. Maintain 2–3 sets and progress only when technique and recovery are good. Take an easier week by reducing sets or resistance if tired or sore.","walking":"Keep 30–35 min Tue/Thu and 20–30 min Sat, or hold at a comfortable earlier duration.","duration":"Continue the same weekly schedule; progression is optional."}
+    ],
+    "safety": [
+      "If pregnant, recently postpartum, living with a chronic condition, taking medicines that affect exercise, or unsure about readiness, ask a qualified clinician for individualized guidance before starting.",
+      "Stop exercising for chest pain, faintness, unusual severe breathlessness, or sudden sharp pain; seek urgent care for severe or persistent symptoms.",
+      "Ordinary muscle effort is expected; joint pain, worsening pain, numbness, or dizziness means stop and modify or seek advice.",
+      "Use stable footwear and a clear area. Secure a sturdy chair/counter. Do not use a chair that can slide or tip.",
+      "Start below capacity and allow recovery. Missed sessions do not need to be made up. Hydrate and avoid exercising through illness or injury."
+    ]
+  },
+  "meal_plan": {
+    "timezone_note":"Times are examples and may shift to fit routine and hunger.",
+    "days": [
+      {"day":"Monday","meals":[
+        {"time":"07:30","name":"Egg and vegetable roti roll","ingredients":"1–2 eggs; chopped tomato, onion, spinach; 1 roti; optional plain dahi.","method":"Scramble egg with vegetables in a lightly oiled pan. Wrap in roti; serve dahi on the side."},
+        {"time":"10:30","name":"Banana and dahi","ingredients":"1 banana; small bowl plain dahi.","method":"Serve together; add cinnamon if liked."},
+        {"time":"13:00","name":"Dal-bhat-tarkari with chicken","ingredients":"Cooked rice; masoor or lentil dal; chicken pieces; seasonal vegetables (e.g. cauliflower, greens, carrot); garlic, ginger, cumin, turmeric; oil, salt, lemon.","method":"Simmer rinsed lentils with turmeric until soft; season with garlic/cumin. Cook chicken with ginger, garlic, and spices until fully cooked. Stir-fry or steam vegetables. Serve with rice; add lemon or a little pickle."},
+        {"time":"16:30","name":"Roasted chana","ingredients":"Small handful roasted chana; water or unsweetened tea.","method":"Eat as is; add a piece of fruit if still hungry."},
+        {"time":"19:30","name":"Tofu tarkari with roti","ingredients":"Firm tofu; tomato, onion, spinach or seasonal greens; 1–2 roti; cumin, turmeric, ginger, garlic.","method":"Brown tofu lightly or use as is. Cook aromatics and tomato, add greens and tofu, simmer until hot. Serve with roti."}
+      ]},
+      {"day":"Tuesday","meals":[
+        {"time":"07:30","name":"Dahi chiura bowl","ingredients":"Chiura; plain dahi; seasonal fruit (banana, apple, or papaya); small handful peanuts or seeds.","method":"Soften chiura briefly with water if desired, drain, then top with dahi, fruit, and peanuts."},
+        {"time":"10:30","name":"Guava or seasonal fruit with peanuts","ingredients":"1 fruit; small handful peanuts.","method":"Wash and slice fruit; eat with peanuts."},
+        {"time":"13:00","name":"Rajma-bhat and greens","ingredients":"Kidney beans (soaked/cooked or canned, rinsed); rice; tomato, onion, ginger, garlic; spinach or saag; cumin, coriander, turmeric.","method":"Cook onion, tomato, ginger, garlic and spices. Add soft beans and water; simmer to a thick curry. Steam or sauté greens. Serve with rice."},
+        {"time":"16:30","name":"Boiled egg and cucumber","ingredients":"1 boiled egg; cucumber slices; pinch salt/pepper if desired.","method":"Boil egg until set, cool and peel. Serve with cucumber."},
+        {"time":"19:30","name":"Vegetable and egg soup with roti","ingredients":"1–2 eggs; cabbage, carrot, greens, tomato; broth or water; 1 roti; ginger, garlic, pepper.","method":"Simmer chopped vegetables and aromatics until tender. Beat egg and slowly stir into simmering soup. Serve with roti."}
+      ]},
+      {"day":"Wednesday","meals":[
+        {"time":"07:30","name":"Besan chilla with dahi","ingredients":"Besan; water; grated carrot/onion/spinach; cumin; plain dahi.","method":"Whisk besan and water to a pourable batter, mix in vegetables and cumin, cook thin pancakes on a lightly oiled pan. Serve with dahi."},
+        {"time":"10:30","name":"Orange and roasted soy nuts","ingredients":"1 orange; small handful roasted soy nuts.","method":"Peel orange and serve with soy nuts."},
+        {"time":"13:00","name":"Fish, rice, dal and tarkari","ingredients":"Fish fillet; rice; lentils; tomato, greens or squash; ginger, garlic, turmeric, cumin, lemon.","method":"Simmer lentils until soft and season. Bake, steam, or pan-cook fish with ginger, turmeric and lemon until opaque and flakes easily. Cook vegetables until tender. Serve with rice and dal."},
+        {"time":"16:30","name":"Plain dahi with fruit","ingredients":"Small bowl plain dahi; chopped seasonal fruit.","method":"Top dahi with fruit; add a few seeds if desired."},
+        {"time":"19:30","name":"Chickpea tarkari with roti","ingredients":"Cooked chickpeas; tomato, onion, spinach or cauliflower; ginger, garlic, cumin, coriander; 1–2 roti.","method":"Cook aromatics and spices, add vegetables and chickpeas with a splash of water; cover until tender. Serve with roti."}
+      ]},
+      {"day":"Thursday","meals":[
+        {"time":"07:30","name":"Vegetable omelette and chiura","ingredients":"2 eggs; tomato, onion, greens; chiura; optional fruit.","method":"Cook vegetables in a lightly oiled pan, add beaten eggs and cook through. Serve with chiura and fruit if wanted."},
+        {"time":"10:30","name":"Apple and dahi","ingredients":"1 apple; small bowl plain dahi.","method":"Slice apple and serve with dahi."},
+        {"time":"13:00","name":"Soy chunks dal-bhat-tarkari","ingredients":"Soy chunks; rice; lentils; seasonal vegetables; tomato, onion, garlic, ginger, cumin, turmeric.","method":"Soak soy chunks in hot water, squeeze and rinse. Simmer with tomato, onion, ginger, garlic and spices until flavorful. Cook dal and vegetables separately. Serve with rice."},
+        {"time":"16:30","name":"Makai or roasted chana","ingredients":"Small bowl boiled/roasted corn or handful roasted chana; lemon/chilli optional.","method":"Serve warm corn with lemon, or eat chana as is."},
+        {"time":"19:30","name":"Chicken and vegetable thukpa","ingredients":"Chicken; noodles; cabbage, carrot, greens; ginger, garlic, broth/water; soy sauce optional.","method":"Simmer chicken with ginger and garlic until fully cooked. Add broth and vegetables; simmer until tender. Add noodles and cook per packet directions."}
+      ]},
+      {"day":"Friday","meals":[
+        {"time":"07:30","name":"Oats with milk, dahi, or soy milk and fruit","ingredients":"Oats; milk, plain dahi or fortified soy milk; banana or seasonal fruit; peanuts/seeds.","method":"Cook oats in milk or water, or soak overnight. Add fruit and peanuts/seeds; serve dahi alongside if using water."},
+        {"time":"10:30","name":"Boiled egg and tomato","ingredients":"1 boiled egg; tomato or cherry tomatoes.","method":"Boil, cool and peel egg; serve with washed tomato."},
+        {"time":"13:00","name":"Egg curry, rice and vegetables","ingredients":"2 eggs; rice; tomato, onion, greens or cauliflower; ginger, garlic, cumin, turmeric.","method":"Boil and peel eggs. Cook onion, tomato, ginger, garlic and spices; add water and eggs, simmer briefly. Cook vegetables and serve with rice."},
+        {"time":"16:30","name":"Fruit and roasted peanuts","ingredients":"Seasonal fruit; small handful peanuts.","method":"Wash/slice fruit and serve with peanuts."},
+        {"time":"19:30","name":"Masoor dal, sautéed greens and roti","ingredients":"Red lentils; spinach/saag; 1–2 roti; garlic, cumin, turmeric, lemon.","method":"Simmer lentils with turmeric until soft, season with garlic and cumin. Sauté greens until wilted; serve with roti and lemon."}
+      ]},
+      {"day":"Saturday","meals":[
+        {"time":"07:30","name":"Aloo-egg tarkari and roti","ingredients":"1–2 eggs; potato; tomato, onion; greens optional; 1 roti; cumin, turmeric.","method":"Boil or pan-cook diced potato until tender. Add tomato, onion and spices; stir in beaten egg and cook through. Serve with roti."},
+        {"time":"10:30","name":"Papaya and dahi","ingredients":"Bowl papaya; small bowl plain dahi.","method":"Serve ripe papaya with dahi."},
+        {"time":"13:00","name":"Chicken or tofu momo-style bowl","ingredients":"Chicken or firm tofu; rice; cabbage, carrot, greens; ginger, garlic, soy sauce optional; sesame optional.","method":"Cook chicken fully or brown tofu with ginger and garlic. Steam or stir-fry vegetables. Serve over rice with a small splash of soy sauce or sesame."},
+        {"time":"16:30","name":"Milk or fortified soy milk and fruit","ingredients":"Glass milk or fortified soy milk; 1 fruit.","method":"Serve chilled or warm alongside washed fruit."},
+        {"time":"19:30","name":"Mixed bean soup and chiura","ingredients":"Cooked mixed beans; tomato, carrot, spinach; garlic, ginger, cumin; chiura or small roti.","method":"Simmer beans, vegetables and spices with water until soft and soup-like. Serve with chiura or roti."}
+      ]},
+      {"day":"Sunday","meals":[
+        {"time":"07:30","name":"Chiura with egg bhurji","ingredients":"Chiura; 1–2 eggs; tomato, onion, greens; cumin; optional dahi.","method":"Scramble eggs with chopped vegetables and cumin. Serve with chiura and optional dahi."},
+        {"time":"10:30","name":"Seasonal fruit and roasted chana","ingredients":"1 fruit; handful roasted chana.","method":"Wash/slice fruit and eat with chana."},
+        {"time":"13:00","name":"Dal-bhat-tarkari with tofu","ingredients":"Rice; lentils; firm tofu; seasonal vegetables; tomato, onion, ginger, garlic, cumin, turmeric.","method":"Cook dal until soft and season. Cook tofu with tomato, onion and spices. Steam or sauté vegetables. Serve together with rice."},
+        {"time":"16:30","name":"Dahi with cucumber","ingredients":"Small bowl plain dahi; grated or chopped cucumber; roasted cumin optional.","method":"Stir cucumber into dahi and season lightly with roasted cumin."},
+        {"time":"19:30","name":"Fish or bean curry with vegetables","ingredients":"Fish fillet or cooked beans; tomato, onion, seasonal vegetables; ginger, garlic, turmeric; 1 roti or small rice serving.","method":"Cook onion, tomato, ginger, garlic and turmeric. Add fish and simmer gently until opaque and flakes, or add beans and simmer until hot. Add vegetables and cook until tender. Serve with roti or rice."}
+      ]}
+    ],
+    "swap_notes": [
+      "Swap chicken and fish for tofu, soy chunks, eggs, or beans in similar meal formats.",
+      "Swap rice for roti, chiura, or potatoes; choose the amount that leaves you comfortably satisfied.",
+      "Use seasonal vegetables and greens available locally. Frozen vegetables work too.",
+      "Dahi can be plain dairy yogurt or unsweetened soy yogurt. Choose unsweetened drinks when practical; sweetened drinks are not forbidden.",
+      "Snacks are optional. Move, combine, or skip them according to hunger and daily routine."
+    ]
+  }
+}

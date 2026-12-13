@@ -1,33 +1,30 @@
-# GymTracker — implementation and design plan
+# GymTracker — daily plan design and implementation
 
-## Product goal and constraints
+## Product scope
 
-Create a beginner-friendly, mobile-first strength log based on the user's first two gym sessions. The app accepts daily exercise, set, repetition, load and effort entries; shows trends; flags gaps in the written training log; and offers a balanced 12-week muscle-building plan. The target repository is the user's private `joshiniranjan/gymtracker` repository. The static app will keep training records in browser local storage only. Exact personal workout dates, sets, repetitions and weights will not be embedded in source files.
+A compact, mobile-friendly website that lets a user select one of two exercise-and-meal programs, then view the workout/activity and meals for a selected weekday and program week. The old workout logger, history, reminder, profile measurement, and multi-page checklist flows are intentionally removed from the interface. This redesign does not erase previously saved browser data.
 
-GitHub Pages is a separate decision from repository privacy: a Pages site can be public even when its source repository is private, and private-repository Pages availability depends on the account plan. The deploy workflow is included, but enabling a public website requires the user's approval.
+## Programs
 
-## Architecture
+- **Muscle gain:** beginner 12-week base, optional weeks 13–18; Monday-first split of chest + biceps, back + triceps, legs + core, and shoulders, with recovery and rest days. Sets progress conservatively, with easier consolidation weeks. A timed Nepali-inspired seven-day meal rotation accompanies it.
+- **Gradual female weight loss:** an adult beginner's three-day strength A/B routine, walking, and rest, plus a timed seven-day Nepali meal plan with ingredients and expandable preparation methods. Portions remain flexible; no calorie target, rapid-loss promise, or mandatory weigh-in is provided.
 
-Use plain HTML, CSS and JavaScript so no backend, build service or runtime API is needed. Store logs and preferences in versioned `localStorage`; provide JSON export/import and CSV export. Keep app and coaching logic in `app.js`, accessible page structure in `index.html`, and responsive layout in `styles.css`. Use relative asset paths so Pages can serve the app below `/gymtracker/`. A GitHub Actions workflow publishes the static site after Pages is configured.
+## Design and interaction
 
-The dashboard contains weekly activity, recent sessions and coaching flags. The log editor accepts dates, session names, exercises, muscle group, kg, reps, optional RIR, perceived pain and notes. The exercise guide provides short cues and alternatives. The 12-week plan uses three whole-body sessions per week with A/B alternation, gradual set increases and a deload week. Review logic checks only what the user logs (muscle coverage, progression and reported pain); it cannot observe lifting technique or diagnose injuries.
+The main view prioritizes clear daily information rather than data entry: plan selector, program-week selector, seven Monday-first day buttons, a workout/activity panel, and a timed meal list. Exercise steps and meal recipes expand in place. Checkboxes make completed movements, meals, walks, or rest visible and save immediately.
 
-## Design direction
+The visual direction is a warm, calm training notebook: deep green for the hero and action cues, soft neutral surfaces for the schedule, readable labels, clear spacing, and responsive stacking on phones. Use system fonts and relative local asset/data paths. Honor reduced-motion settings.
 
-- **Style options:** Industrial training notebook 0.07; warm analog logbook 0.04; clinical sports lab 0.03. Choose the dark steel industrial notebook.
-- **Design movement:** Modern utilitarian training journal, with editorial sport typography and subtle equipment photography.
-- **Core principles:** Legible at arm's length; no hidden entry controls; practical feedback without judgment; local privacy by default.
-- **Color philosophy:** Charcoal and slate reduce glare and suit gym use; restrained mint/green highlights progress, while amber/red are reserved for caution.
-- **Layout paradigm:** A narrow navigation rail and wide daily workspace on desktop; on mobile, a single-column workout flow with fixed bottom navigation and large tap targets.
-- **Signature elements:** A “Week N / 12” progress strip; compact set-by-set rows; amber coaching cards that distinguish log review from clinical assessment.
-- **Interaction philosophy:** Fast, forgiving logging with autosave; every recommendation explains why; no punishment or streak-loss language.
-- **Animation:** Brief opacity/position transitions for tabs and saved messages; honor reduced-motion preferences; no decorative motion during workout entry.
-- **Typography system:** System UI sans for controls/body; condensed system headings where supported; monospaced numerals for weights and reps.
-- **Brand essence:** A calm training log for people building strength one session at a time; practical, private, encouraging.
-- **Brand voice:** Clear and supportive. Examples: “Record what you did. The trend matters more than one workout.” “Form first; add weight when the reps stay controlled.”
-- **Wordmark & logo:** Text wordmark “GymTracker” with a simple rising three-bar mark rendered with CSS.
-- **Signature brand color:** Cool mint `#91e2c4` against deep graphite `#101719`.
+## Architecture and privacy
 
-## Initial training context
+Static HTML/CSS/JavaScript; no build step, authentication, backend, analytics, or required third-party assets. Program content lives in `data/muscle_gain.json` and `data/fat_loss.json`; `app.js` fetches these relative to the site root. Existing exercise photos are reused from `assets/exercises/`.
 
-The user reports Chest + biceps followed by Back + triceps. The muscle-gain guide now follows those pairings, then Legs + core and Shoulders, with three movements for each targeted group where paired. The user prefers to enter workouts after completion: muscle-gain logs start with a blank exercise row and never prefill performance data. Exercise cards remain optional photo-and-instruction references. Weight-loss A/B templates and existing private workout history must remain intact.
+New check-offs use only `gymtracker.daily-plan.v1`, keyed by profile/week/day. The app does not read or migrate prior `gymtracker.local.*` workout history, checklists, or profile records; those keys remain in the browser, although the simpler interface no longer displays them. Each browser/device has independent storage.
+
+## Safety and limitations
+
+Plans are general wellness guidance, not individualized medical advice. Users should adapt food and movement to hunger, preferences, health, and circumstances. No calorie target is inferred from height/weight. People who are pregnant, recently postpartum, injured, managing a chronic condition, or unsure about exercise readiness should consult an appropriate clinician. Stop for sharp pain, dizziness, faintness, chest pain, or unusual severe breathlessness.
+
+## Hosting and verification
+
+The project remains a static GitHub Pages site. Run locally using `python3 -m http.server 8000`, since the app fetches local JSON data. Before release, validate JavaScript syntax, JSON parsing, all referenced assets, profile/day/week interactions, check-off persistence, and phone layout. GitHub Actions deploys pushes to `main` when Pages is configured for GitHub Actions.

@@ -1,0 +1,66 @@
+{
+  "plan": {
+    "title": "Beginner Muscle-Gain Plan",
+    "duration_weeks": 12,
+    "optional_extension_weeks": 6,
+    "profile_context": {"weight_kg": 70, "height_cm": 175},
+    "schedule": [
+      {"day":"Monday","session":"Chest + biceps"},
+      {"day":"Tuesday","session":"Back + triceps"},
+      {"day":"Wednesday","session":"Easy recovery: walk and/or gentle mobility"},
+      {"day":"Thursday","session":"Legs + core"},
+      {"day":"Friday","session":"Easy recovery: walk and/or gentle mobility"},
+      {"day":"Saturday","session":"Shoulders"},
+      {"day":"Sunday","session":"Rest"}
+    ],
+    "training_guidance": {
+      "warmup":"5–8 minutes easy movement, then 1–2 lighter practice sets for the first main lift.",
+      "effort":"Use a controlled range of motion and finish most work sets with about 2–3 good reps still possible. Rest 2–3 minutes after compound lifts and 60–120 seconds after smaller exercises.",
+      "progression":"Weeks 1–2: learn technique; do 2 work sets per exercise. Weeks 3–6: do 3 sets per exercise. Weeks 7–11: keep 3 sets; when every set reaches the top of its rep range with sound form, add the smallest practical load next time and build reps again. Week 12: easier consolidation week—use 2 sets per exercise and comfortable loads. Do not force increases; repeat a load or reduce it if form breaks down.",
+      "extension":"Weeks 13–18 are optional: repeat the Weeks 7–11 approach for five weeks, then use the sixth week as an easier consolidation week (2 sets per exercise). If tired or progress stalls, take the easier week sooner."
+    },
+    "sessions": [
+      {"day":"Monday","name":"Chest + biceps","exercises":[
+        {"order":1,"muscle":"Chest","exercise":"Chest press (machine or dumbbells)","sets":"2–3","reps":"8–12"},
+        {"order":2,"muscle":"Chest","exercise":"Incline chest press (machine or dumbbells)","sets":"2–3","reps":"8–12"},
+        {"order":3,"muscle":"Chest","exercise":"Cable or pec-deck chest fly","sets":"2–3","reps":"10–15"},
+        {"order":4,"muscle":"Biceps","exercise":"Incline dumbbell curl","sets":"2–3","reps":"8–12"},
+        {"order":5,"muscle":"Biceps","exercise":"Hammer curl","sets":"2–3","reps":"10–15"},
+        {"order":6,"muscle":"Biceps","exercise":"Concentration curl","sets":"2–3","reps":"10–15"}
+      ]},
+      {"day":"Tuesday","name":"Back + triceps","exercises":[
+        {"order":1,"muscle":"Back","exercise":"Lat pulldown","sets":"2–3","reps":"8–12"},
+        {"order":2,"muscle":"Back","exercise":"Seated cable row","sets":"2–3","reps":"8–12"},
+        {"order":3,"muscle":"Back","exercise":"Chest-supported dumbbell row","sets":"2–3","reps":"10–15"},
+        {"order":4,"muscle":"Triceps","exercise":"Triceps pushdown","sets":"2–3","reps":"10–15"},
+        {"order":5,"muscle":"Triceps","exercise":"Overhead triceps extension (cable or dumbbell)","sets":"2–3","reps":"10–15"},
+        {"order":6,"muscle":"Triceps","exercise":"Close-grip chest press (light, controlled)","sets":"2–3","reps":"8–12"}
+      ]},
+      {"day":"Thursday","name":"Legs + core","exercises":[
+        {"order":1,"muscle":"Legs","exercise":"Leg press","sets":"2–3","reps":"8–12"},
+        {"order":2,"muscle":"Legs","exercise":"Dumbbell Romanian deadlift","sets":"2–3","reps":"8–12"},
+        {"order":3,"muscle":"Legs","exercise":"Seated or lying leg curl","sets":"2–3","reps":"10–15"},
+        {"order":4,"muscle":"Core","exercise":"Plank","sets":"2–3","reps":"20–45 seconds"},
+        {"order":5,"muscle":"Core","exercise":"Dead bug","sets":"2–3","reps":"8–12 per side"},
+        {"order":6,"muscle":"Core","exercise":"Bird dog","sets":"2–3","reps":"8–12 per side"}
+      ]},
+      {"day":"Saturday","name":"Shoulders","exercises":[
+        {"order":1,"muscle":"Shoulders","exercise":"Seated dumbbell press","sets":"2–3","reps":"8–12"},
+        {"order":2,"muscle":"Shoulders","exercise":"Dumbbell lateral raise","sets":"2–3","reps":"10–15"},
+        {"order":3,"muscle":"Shoulders","exercise":"Cable or reverse pec-deck rear-delt fly","sets":"2–3","reps":"10–15"}
+      ]}
+    ]
+  },
+  "meal_examples": {
+    "note":"Illustrative food and portion examples only; adjust portions to appetite, preferences, availability, and training time. No calorie target is prescribed. Keep water available through the day.",
+    "days": [
+      {"day":"Monday","meals":[{"time":"07:30","meal":"Breakfast","foods":"Oats cooked with milk, banana, and a few peanuts"},{"time":"10:30","meal":"Snack","foods":"Boiled eggs and an orange"},{"time":"13:00","meal":"Lunch","foods":"Dal-bhat, chicken or soy chunks, saag, and seasonal tarkari"},{"time":"16:30","meal":"Pre-workout snack","foods":"Dahi with chiura and banana"},{"time":"19:30","meal":"Dinner","foods":"Roti, egg curry, and mixed vegetables"}]},
+      {"day":"Tuesday","meals":[{"time":"07:30","meal":"Breakfast","foods":"Egg omelette with roti and tomato"},{"time":"10:30","meal":"Snack","foods":"Curd and seasonal fruit"},{"time":"13:00","meal":"Lunch","foods":"Dal-bhat, fish curry, greens, and tarkari"},{"time":"16:30","meal":"Pre-workout snack","foods":"Banana and roasted chana"},{"time":"19:30","meal":"Dinner","foods":"Chicken or paneer momo with a side of vegetables"}]},
+      {"day":"Wednesday","meals":[{"time":"07:30","meal":"Breakfast","foods":"Chiura with dahi, banana, and roasted soybeans"},{"time":"10:30","meal":"Snack","foods":"Boiled egg and guava"},{"time":"13:00","meal":"Lunch","foods":"Dal-bhat, rajma, saag, and seasonal tarkari"},{"time":"16:30","meal":"Snack","foods":"Milk and a small handful of peanuts"},{"time":"19:30","meal":"Dinner","foods":"Roti, chicken or tofu curry, and vegetables"}]},
+      {"day":"Thursday","meals":[{"time":"07:30","meal":"Breakfast","foods":"Daliya cooked with milk, apple, and nuts"},{"time":"10:30","meal":"Snack","foods":"Dahi and roasted chana"},{"time":"13:00","meal":"Lunch","foods":"Dal-bhat, egg curry, saag, and tarkari"},{"time":"16:30","meal":"Pre-workout snack","foods":"Banana with milk"},{"time":"19:30","meal":"Dinner","foods":"Rice, grilled or pan-cooked fish, and vegetables"}]},
+      {"day":"Friday","meals":[{"time":"07:30","meal":"Breakfast","foods":"Roti with omelette and a piece of fruit"},{"time":"10:30","meal":"Snack","foods":"Milk and roasted soybeans"},{"time":"13:00","meal":"Lunch","foods":"Dal-bhat, chicken or paneer, greens, and tarkari"},{"time":"16:30","meal":"Snack","foods":"Seasonal fruit and peanuts"},{"time":"19:30","meal":"Dinner","foods":"Thukpa with egg, chicken, or tofu and vegetables"}]},
+      {"day":"Saturday","meals":[{"time":"07:30","meal":"Breakfast","foods":"Oats with milk, banana, and peanut butter or peanuts"},{"time":"10:30","meal":"Snack","foods":"Boiled eggs and fruit"},{"time":"13:00","meal":"Lunch","foods":"Dal-bhat, fish or soy chunks, saag, and tarkari"},{"time":"16:30","meal":"Pre-workout snack","foods":"Chiura with dahi"},{"time":"19:30","meal":"Dinner","foods":"Roti, dal, paneer or chicken curry, and vegetables"}]},
+      {"day":"Sunday","meals":[{"time":"07:30","meal":"Breakfast","foods":"Sel roti (moderate serving) with eggs and fruit"},{"time":"10:30","meal":"Snack","foods":"Dahi with seasonal fruit"},{"time":"13:00","meal":"Lunch","foods":"Dal-bhat, chicken or beans, saag, and tarkari"},{"time":"16:30","meal":"Snack","foods":"Roasted chana and tea or milk"},{"time":"19:30","meal":"Dinner","foods":"Vegetable khichdi with egg, yogurt, or tofu"}]}
+    ]
+  }
+}
