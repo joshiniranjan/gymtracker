@@ -18,4 +18,4 @@
 - [x] Local HTTP checks return status 200 for the HTML, CSS, JavaScript, and program JSON files.
 - [x] Browser preview renders both profiles, timed meals, recipes, workout lists, Tuesday walking, optional Week 18, and immediate check-off updates.
 - [x] The preview stores test check-offs only under the new key; no prior tracker key was present or written in the preview browser.
-- [ ] Check 375px mobile layout and verify the published GitHub Pages deployment after pushing.
+- [x] The 375px mobile screenshot fits without horizontal overflow; GitHub Pages deployment `49098509690` succeeded, the live app rendered, and its JavaScript and both program files match the commit.
