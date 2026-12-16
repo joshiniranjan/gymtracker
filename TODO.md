@@ -19,4 +19,4 @@
 - [x] Local HTTP checks return status 200 for the HTML, CSS, JavaScript, both program JSON files, and the Word checklist.
 - [x] The 375px mobile layout was previously checked; local code checks confirm 8:00 AM on workout/activity days and no workout time on rest days.
 - [x] The Word checklist was rendered with LibreOffice to four A4 pages and inspected for readable checkboxes, page breaks, and clipping.
-- [ ] Current cable-first app changes are pending GitHub Pages publication; profile weights remain at their previously supplied values until the user gives replacements.
+- [x] Cable-first app changes and the Word checklist deployed successfully to GitHub Pages; profile weights remain at the previously supplied 70 kg and 72 kg until replacement values are provided.
