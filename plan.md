@@ -6,12 +6,12 @@ A compact, mobile-friendly website that lets a user select one of two exercise-a
 
 ## Programs
 
-- **Muscle gain:** beginner 12-week base, optional weeks 13–18; Monday-first split of chest + biceps, back + triceps, legs + core, and shoulders, with recovery and rest days. Sets progress conservatively, with easier consolidation weeks. A timed Nepali-inspired seven-day meal rotation accompanies it.
-- **Gradual female weight loss:** an adult beginner's three-day strength A/B routine, walking, and rest, plus a timed seven-day Nepali meal plan with ingredients and expandable preparation methods. Portions remain flexible; no calorie target, rapid-loss promise, or mandatory weigh-in is provided.
+- **Muscle gain:** beginner 12-week base, optional weeks 13–18; Monday-first split of chest + biceps, back + triceps, legs + core, and shoulders, with recovery and rest days. Most strength exercises use cables, with stable non-cable alternatives where appropriate. Sets progress conservatively, with easier consolidation weeks. A timed Nepali-inspired seven-day meal rotation accompanies it.
+- **Gradual female weight loss:** an adult beginner's three-day strength A/B routine, walking, and rest, plus a timed seven-day Nepali meal plan with ingredients and expandable preparation methods. Strength A/B prioritize accessible cable movements with bodyweight/band alternatives. Portions remain flexible; no calorie target, rapid-loss promise, or mandatory weigh-in is provided.
 
 ## Design and interaction
 
-The main view prioritizes clear daily information rather than data entry: plan selector, program-week selector, seven Monday-first day buttons, a workout/activity panel, and a timed meal list. Exercise steps and meal recipes expand in place. Checkboxes make completed movements, meals, walks, or rest visible and save immediately.
+The main view prioritizes clear daily information rather than data entry: plan selector, program-week selector, seven Monday-first day buttons, a workout/activity panel scheduled at 8:00 AM on non-rest days, and a timed meal list whose example times can be adjusted around morning training. Exercise steps and meal recipes expand in place. A four-page reusable weekly DOCX checklist covers both profiles and daily movement check-offs. Checkboxes make completed movements, meals, walks, or rest visible and save immediately.
 
 The visual direction is a warm, calm training notebook: deep green for the hero and action cues, soft neutral surfaces for the schedule, readable labels, clear spacing, and responsive stacking on phones. Use system fonts and relative local asset/data paths. Honor reduced-motion settings.
 

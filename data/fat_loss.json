@@ -24,19 +24,20 @@
     ],
     "warmup": ["March in place 1–2 min","Shoulder rolls and arm circles","5–8 chair sit-to-stands","Hip hinges without weight","Easy practice reps of first exercise"],
     "strength_A": [
-      {"movement":"Chair squat or bodyweight squat","sets_reps":"8–12 reps","cues":"Sit back to chair and stand; keep feet planted and knees tracking with toes."},
-      {"movement":"Incline push-up (wall, counter, or sturdy bench)","sets_reps":"6–12 reps","cues":"Body in a straight line; lower under control. Use a higher surface to make it easier."},
-      {"movement":"Backpack or band row","sets_reps":"8–12 reps each side (or both arms)","cues":"Pull elbow toward hip; keep shoulder relaxed and torso steady."},
-      {"movement":"Glute bridge","sets_reps":"10–15 reps","cues":"Lie on back, knees bent; lift hips without arching the low back."},
-      {"movement":"Dead bug, alternating heel tap","sets_reps":"6–10 each side","cues":"Brace gently; use a small range that keeps back comfortable."}
+      {"movement":"Cable goblet squat to bench","sets_reps":"8–12 reps","cues":"Hold a light low-pulley rope at chest height and sit toward a sturdy bench; keep feet planted and knees tracking with toes. If the cable setup feels awkward, use a chair squat."},
+      {"movement":"Standing cable chest press","sets_reps":"8–12 reps","cues":"Set handles around chest height, use a staggered stance, and press without twisting. Substitute a wall or counter incline push-up if needed."},
+      {"movement":"Seated cable row","sets_reps":"8–12 reps","cues":"Sit tall, pull elbows toward hips, and avoid rocking. Use a light band or backpack row if needed."},
+      {"movement":"Cable pull-through","sets_reps":"10–12 reps","cues":"With the pulley low behind you, hold the rope between your legs and hinge at the hips. Keep the cable light and the back comfortable; substitute a glute bridge if unsure."},
+      {"movement":"Pallof press","sets_reps":"8–10 reps each side","cues":"Set the cable at chest height, stand side-on, and press hands forward without letting the trunk rotate. Use a dead bug if standing balance is uncertain."}
     ],
     "strength_B": [
-      {"movement":"Hip hinge / Romanian deadlift with backpack","sets_reps":"8–12 reps","cues":"Soften knees, push hips back, keep spine comfortable; start unloaded if unsure."},
-      {"movement":"Supported reverse lunge or low step-up","sets_reps":"6–10 each side","cues":"Hold a wall/chair; use shallow range or substitute chair squat if balance or knees require."},
-      {"movement":"Overhead press with light bottles or band","sets_reps":"8–12 reps","cues":"Press only through pain-free range; keep ribs comfortably stacked."},
-      {"movement":"Bird dog","sets_reps":"6–10 each side","cues":"Reach opposite arm and leg without twisting; shorten range as needed."},
-      {"movement":"Calf raise holding support","sets_reps":"10–15 reps","cues":"Rise and lower slowly; use comfortable range."}
+      {"movement":"Cable Romanian deadlift","sets_reps":"8–12 reps","cues":"Use two low-pulley handles or a rope, keep it close, soften knees, and push hips back with a comfortable spine. Use a light backpack hinge if the cable setup is unavailable."},
+      {"movement":"Supported reverse lunge or low step-up","sets_reps":"6–10 reps each side","cues":"Hold a stable support and use a shallow, pain-free range. Substitute a chair squat if balance or knees require."},
+      {"movement":"Seated cable shoulder press","sets_reps":"8–12 reps","cues":"Sit securely facing away from low pulleys, use light handles, keep ribs stacked, and press only in a pain-free range. Use light bottles if needed."},
+      {"movement":"Cable face pull","sets_reps":"10–15 reps","cues":"Set the rope around face height, pull toward the upper chest/face with elbows comfortable, and avoid shrugging. Use a light band if needed."},
+      {"movement":"Calf raise holding support","sets_reps":"10–15 reps","cues":"Hold a stable support, rise and lower slowly, and use a comfortable range."}
     ],
+    "cable_equipment_note": "Strength sessions use beginner-friendly cable options where practical. Ask a trainer to set up a movement, start with very light resistance, and use the stated bodyweight or band alternative if the station is busy, balance feels uncertain, or the movement is uncomfortable.",
     "effort_and_rest": "Use a comfortable controlled pace. Finish each set with about 2–4 good reps still possible; rest 60–120 seconds, longer if needed. Stop a set when form falters.",
     "progression": [
       {"weeks":"1–2","strength":"2 sets per movement, 8 reps (or lower end of range); learn technique. If very new, do one set in week 1.","walking":"Tue/Thu 15–20 min easy-brisk; Sat 10–20 min easy.","duration":"Strength about 25–35 min."},

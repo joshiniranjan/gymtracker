@@ -4,10 +4,10 @@ GymTracker is a simple, mobile-friendly daily workout and meal-plan viewer. It i
 
 ## Programs
 
-- **Muscle gain:** a 12-week beginner base program, with an optional extension through week 18. The Monday-first schedule has chest + biceps, back + triceps, legs + core, and shoulders sessions, with recovery and rest days. It includes a timed seven-day Nepali-inspired meal rotation and exercise cues. Weeks 1–2 emphasize learning; volume and loads progress gradually; week 12 is easier.
-- **Gradual weight loss:** an adult beginner plan with three strength sessions, walking, and a rest day each week, plus a timed seven-day Nepali meal plan. Recipes and methods are expandable on each meal. The program has flexible portions and no calorie prescription or required weigh-in.
+- **Muscle gain:** a 12-week beginner base program, with an optional extension through week 18. The Monday-first schedule has chest + biceps, back + triceps, legs + core, and shoulders sessions, with recovery and rest days. Most strength moves now use cable stations, with stable machine/bodyweight alternatives where appropriate. It includes a timed seven-day Nepali-inspired meal rotation and exercise cues. Weeks 1–2 emphasize learning; volume and loads progress gradually; week 12 is easier.
+- **Gradual weight loss:** an adult beginner plan with three strength sessions, walking, and a rest day each week, plus a timed seven-day Nepali meal plan. Its strength sessions use beginner-friendly cable options with non-cable alternatives. Recipes and methods are expandable on each meal. The program has flexible portions and no calorie prescription or required weigh-in.
 
-Choose a profile, program week, and weekday to see the full schedule. Check off individual movements, meals, or the day's recovery/walk item. Check-offs are saved locally in the browser and remain selected when the same profile, week, and day are reopened. Weekday navigation starts on Monday.
+Choose a profile, program week, and weekday to see the full schedule. Planned workouts and non-rest activities are scheduled for 8:00 AM; rest days are labeled separately. Meal times are examples and can be shifted around morning training. Check off individual movements, meals, or the day's recovery/walk item. Check-offs are saved locally in the browser and remain selected when the same profile, week, and day are reopened. Weekday navigation starts on Monday. A printable weekly exercise check-off sheet for both profiles is included in [GymTracker printable workout checklist](GymTracker_Workout_Checkoff_Plan.docx); print the relevant template for each program week.
 
 ## Privacy and existing data
 
